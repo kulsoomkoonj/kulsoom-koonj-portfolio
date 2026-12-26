@@ -1,1 +1,19 @@
-{"roles":[]}
+{
+  "roles": [
+    {
+      "id": "siba-testing-services",
+      "role": "Full-Stack Software Engineer",
+      "company": "SIBA Testing Services",
+      "location": "Pakistan",
+      "startDate": "2025-06",
+      "endDate": null,
+      "current": true,
+      "highlights": [
+        "Build and maintain full-stack enterprise applications with Angular, .NET, REST APIs, and SQL Server.",
+        "Deliver backend integrations and operational systems, including digital document workflows and payment flows.",
+        "Apply Generative AI, Agentic AI, and Model Context Protocol where they support product and engineering work."
+      ],
+      "stack": ["Angular", ".NET", "REST APIs", "SQL Server", "Python", "IIS", "JavaScript", "TypeScript"]
+    }
+  ]
+}

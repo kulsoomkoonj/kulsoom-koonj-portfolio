@@ -29,7 +29,7 @@ export function ServiceCard({ item }: { item: ServiceItem }) {
           <Link href={item.proofHref}>See {item.proof}</Link>
         </p>
         <Link href={`/contact?service=${item.id}`} className="btn btn-primary rounded-pill mt-auto align-self-start">
-          Order this
+          Ask about this
         </Link>
       </div>
     </article>

@@ -1,4 +1,4 @@
-const languages = ["React", "Angular", "SQL", "Next.js", "TypeScript", "JavaScript", "Python", "C#", "Java", "Node.js", "FastAPI"];
+const languages = ["Python", "Angular", "React", ".NET", "TypeScript", "JavaScript", "SQL Server", "REST APIs", "FastAPI", "Next.js"];
 
 export function LanguageReel() {
   const loop = [...languages, ...languages];

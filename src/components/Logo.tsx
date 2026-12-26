@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { getSite } from "@/lib/content";
 
-/** KS mark only. The name and studio line sit beside it in the header. */
+/** KK mark only. The name and role line sit beside it in the header. */
 export function Logo({ compact = false }: { compact?: boolean }) {
   const site = getSite();
 
   return (
     <Link href="/" className="logo-link d-flex align-items-center gap-2 text-decoration-none">
       <img
-        src="/brand/ks-mark.svg"
-        alt={compact ? "KS" : ""}
+        src="/brand/kk-mark.svg"
+        alt={compact ? "KK" : ""}
         width={640}
         height={640}
         className={compact ? "brand-logo brand-logo-full" : "brand-logo"}

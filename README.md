@@ -1,22 +1,58 @@
-# Kulsoom Shaikh — Portfolio (Next.js 15)
+# Kulsoom Koonj — Portfolio
 
-A Vercel-deployable version of the supplied Next.js starter, personalized with Kulsoom Shaikh’s name and a fresh KS monogram.
+Personal portfolio for **Kulsoom Koonj**, Full-Stack Software Engineer at SIBA Testing Services. The site presents verified skills, public projects, and high-level professional work for international and remote Full-Stack, Backend, Generative AI, and Agentic AI roles.
 
-## Deploy to Vercel
-1. Extract this zip and upload the entire `Kulsoom-Shaikh-Portfolio` folder to a **new GitHub repository** (not the zip alone).
-2. In https://vercel.com/new select **Import Git Repository**, choose the repo, set Framework Preset **Next.js**, and Deploy.
-3. Under **Settings > Environment Variables**, add `NEXT_PUBLIC_CONTACT_EMAIL` with Kulsoom's REAL email, and `NEXT_PUBLIC_SITE_URL` with the actual Vercel URL; redeploy.
-4. The contact form opens the visitor's own email app: it does **not** send mail from Vercel. For direct website delivery, connect an email service.
-5. Edit `content/profile.json`, `content/work.json`, `content/skills.json`, `content/education.json` and `content/services.json` with **Kulsoom’s verified** achievements and projects. The project cards are explicitly labeled as illustrative template examples; don't publish them as real work.
-6. Add Kulsoom's own CV to `public/Kulsoom-Shaikh-CV.pdf`, then restore the CV button using `site.cvPath` in the relevant pages if desired. The original Humera CV/certificates, social handles, reviews and personal logo have NOT been copied.
-7. Optional: update `src/app/api/agent` / `src/lib/agent*` copy to reflect only verified projects and actual links.
+- GitHub: [github.com/kulsoomkoonj](https://github.com/kulsoomkoonj)
+- LinkedIn: [linkedin.com/in/kulsoom-koonj](https://www.linkedin.com/in/kulsoom-koonj/)
+
+## Stack
+
+- Next.js 15
+- React 19
+- TypeScript
+- Bootstrap and Tailwind CSS
 
 ## Run locally
+
 ```bash
 npm install
 npm run dev
 ```
-Then open http://localhost:3000.
 
-## Important
-This is a **personalized starter**, not a fully verified factual biography. No deployment has been performed from this environment; deploy through Vercel using your own account. Set your own email and project URL before publicly sharing.
+Open [http://localhost:3000](http://localhost:3000).
+
+## Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build |
+
+## Content
+
+Site copy and structured data live in `content/`:
+
+- `profile.json` — name, headline, summary, and public links
+- `site.json` — branding, navigation, and availability
+- `skills.json` — verified skills only
+- `work.json` — public projects and high-level professional summaries
+- `experience.json` — current role
+- `education.json` — degree
+- `services.json` — focus areas
+
+Employer systems are described without confidential code, credentials, production database details, or candidate information.
+
+## Environment
+
+Copy `.env.example` and set:
+
+- `NEXT_PUBLIC_SITE_URL` — public site URL
+- `NEXT_PUBLIC_CONTACT_EMAIL` — address used by the contact form
+
+The contact form opens the visitor’s email app. It does not send mail from the server.
+
+## License
+
+MIT © 2026 Kulsoom Koonj

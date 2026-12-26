@@ -1,5 +1,5 @@
 /**
- * Canonical data contracts for the Kulsoom Shaikh portfolio.
+ * Canonical data contracts for the Kulsoom Koonj portfolio.
  * Runtime adapters (GitHub REST, LinkedIn DMA, local JSON) must map into these types.
  */
 

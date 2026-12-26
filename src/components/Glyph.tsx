@@ -130,22 +130,20 @@ export function Glyph({ name }: { name: string }) {
 }
 
 const bySlug: Record<string, string> = {
-  calix: "agents",
-  "jobmatch-ai": "code",
-  "glow-salon": "chat",
-  "whatsapp-mcp": "mcp",
-  "ai-cdss": "clinical",
-  "agentic-rag": "nlp",
-  omnitrader: "agents",
-  clinnote: "clinical",
-  seq2seq: "nlp",
+  "ai-coding-studio": "agents",
+  "gradely-ai": "nlp",
+  "sehat-companion": "ml",
+  "enterprise-candidate-portal": "code",
+  "eslip-management-system": "layers",
+  "onepay-payment-integration": "layers",
+  "sql-mcp-server": "mcp",
+  "elune-beauty-ai": "ml",
 };
 
 const byGroup: Record<string, string> = {
-  "agents-llms": "agents",
-  "voice-messaging": "chat",
-  "ml-cv": "ml",
-  stack: "code",
+  languages: "code",
+  "data-apis": "layers",
+  ai: "agents",
   delivery: "code",
 };
 

@@ -1,216 +1,213 @@
 {
   "items": [
     {
-      "slug": "calix",
+      "slug": "ai-coding-studio",
       "category": "Agents",
-      "name": "Example: CALIX Autonomous Intelligence OS",
+      "name": "AI-Coding-Studio",
       "status": "pilot",
-      "visibility": "private",
-      "tagline": "Illustrative portfolio example \u2014 replace with your own verified project.",
-      "problem": "Organizations need inspectable agent autonomy on a Mac, not a black-box cloud bot.",
+      "visibility": "public",
+      "tagline": "Local-first AI coding workspace with an approval-gated coding agent.",
+      "problem": "Developers need an AI coding assistant that can inspect a local project, propose edits, and keep a person in control of every change.",
       "architecture": [
-        "Specialist agents coordinated under a shared policy gate",
-        "Local reasoning and persistent memory",
-        "Screen-awareness concepts and confirmable tool execution"
+        "React and Monaco editor workspace for opening, editing, and navigating local project files",
+        "Local Node.js API for sandboxed file operations, search, and project context",
+        "Ask and Audit chat modes with streamed model responses",
+        "Approval-gated agent flow: plan, inspect, propose a diff, apply, verify, and roll back on failure"
       ],
       "tools": [
-        "Python",
-        "Agents",
-        "MCP concepts",
-        "macOS"
+        "JavaScript",
+        "React",
+        "Agentic AI",
+        "Generative AI",
+        "Git"
       ],
-      "outcome": "Example only. Not a claim of work completed by Kulsoom Shaikh.",
-      "limits": "Demo content inherited from the starter template. Replace before sharing professionally.",
+      "outcome": "Public prototype that keeps project files on the local machine and requires human approval before AI edits are applied.",
+      "limits": "Developer prototype. Model quality depends on the local setup, and large refactors are applied as sequential approved steps.",
+      "repoUrl": "https://github.com/kulsoomkoonj/AI-Coding-Studio",
+      "demoUrl": "",
       "featured": true
     },
     {
-      "slug": "jobmatch-ai",
+      "slug": "gradely-ai",
       "category": "Product",
-      "name": "Example: JobMatch AI",
-      "status": "pilot",
-      "visibility": "private",
-      "tagline": "Illustrative portfolio example \u2014 replace with your own verified project.",
-      "problem": "Each role needs a different CV, and an application should not go out without a person checking it.",
+      "name": "Gradely AI — Assignments Evaluator",
+      "status": "live",
+      "visibility": "public",
+      "tagline": "AI assignment checker that extracts a rubric, then grades a submission against it.",
+      "problem": "Instructors need a faster way to turn assignment guidelines into a checklist and evaluate student work item by item.",
       "architecture": [
-        "Next.js app for jobs, CVs, and applications",
-        "Express API with PostgreSQL, Redis, and a job search index",
-        "Official job APIs only, and a person approves an application before it is sent"
+        "Python and FastAPI backend for document upload and evaluation",
+        "Ingests PDF, Word, PowerPoint, Excel, and text files",
+        "Extracts a structured requirements checklist that an instructor can edit",
+        "Scores each requirement as fulfilled, partial, or missing, with supporting excerpts and a printable report"
       ],
       "tools": [
-        "Next.js",
-        "TypeScript",
-        "Express",
-        "PostgreSQL",
-        "Prisma",
-        "Redis",
-        "OpenAI"
-      ],
-      "outcome": "Example only. Not a claim of work completed by Kulsoom Shaikh.",
-      "limits": "Demo content inherited from the starter template. Replace before sharing professionally.",
-      "featured": true
-    },
-    {
-      "slug": "glow-salon",
-      "category": "Messaging",
-      "name": "Example: Glow Beauty Salon AI Bot",
-      "status": "pilot",
-      "visibility": "private",
-      "tagline": "Illustrative portfolio example \u2014 replace with your own verified project.",
-      "problem": "Salon staff lose leads in chat; clients need reminders and rescheduling without a human on every message.",
-      "architecture": [
-        "Conversational FAQ and booking/reschedule flows",
-        "Staff calendar, leads, and admin dashboard",
-        "Human handoff when confidence or policy requires it"
-      ],
-      "tools": [
-        "TypeScript",
-        "WhatsApp",
-        "LLM",
-        "Dashboard"
-      ],
-      "outcome": "Example only. Not a claim of work completed by Kulsoom Shaikh.",
-      "limits": "Demo content inherited from the starter template. Replace before sharing professionally.",
-      "featured": true
-    },
-    {
-      "slug": "whatsapp-mcp",
-      "category": "MCP",
-      "name": "Example: MCP WhatsApp & Database Agent",
-      "status": "pilot",
-      "visibility": "private",
-      "tagline": "Illustrative portfolio example \u2014 replace with your own verified project.",
-      "problem": "Business chat needs tools (DB, files, S3) without stuffing everything into one prompt.",
-      "architecture": [
-        "MCP tools for scoped operations",
-        "Voice-message intake plus text",
-        "Real-time activity dashboard"
-      ],
-      "tools": [
-        "MCP",
-        "WhatsApp",
-        "SQL",
-        "TypeScript",
-        "Amazon S3"
-      ],
-      "outcome": "Example only. Not a claim of work completed by Kulsoom Shaikh.",
-      "limits": "Demo content inherited from the starter template. Replace before sharing professionally.",
-      "featured": true
-    },
-    {
-      "slug": "ai-cdss",
-      "category": "Clinical",
-      "name": "Example: AI-CDSS",
-      "status": "pilot",
-      "visibility": "private",
-      "tagline": "Illustrative portfolio example \u2014 replace with your own verified project.",
-      "problem": "Clinicians need AI that assists diagnosis and prescribing without hiding who did what.",
-      "architecture": [
-        "Physician, nurse, pharmacist, admin roles",
-        "Differential diagnosis then confirmed prescription",
-        "Pharmacist safety checks and admin audit trail"
-      ],
-      "tools": [
-        "React",
         "Python",
-        "LLM",
-        ".NET",
-        "SQL Server"
-      ],
-      "outcome": "Example only. Not a claim of work completed by Kulsoom Shaikh.",
-      "limits": "Demo content inherited from the starter template. Replace before sharing professionally.",
-      "featured": true
-    },
-    {
-      "slug": "agentic-rag",
-      "category": "NLP",
-      "name": "Example: Agentic RAG / StudyPilot",
-      "status": "pilot",
-      "visibility": "private",
-      "tagline": "Illustrative portfolio example \u2014 replace with your own verified project.",
-      "problem": "Answers over private documents must be grounded, not fluent guesses.",
-      "architecture": [
-        "Retrieve \u2192 reason \u2192 retrieve loops",
-        "Vector store plus LangChain",
-        "Summaries, flashcards, and quiz generation"
-      ],
-      "tools": [
         "FastAPI",
-        "LangChain",
-        "RAG",
-        "ChromaDB",
-        "PostgreSQL"
+        "Generative AI",
+        "JavaScript"
       ],
-      "outcome": "Example only. Not a claim of work completed by Kulsoom Shaikh.",
-      "limits": "Demo content inherited from the starter template. Replace before sharing professionally.",
+      "outcome": "Live demo at assignments-evaluator.vercel.app. Source is public on GitHub.",
+      "limits": "Evaluation quality depends on the uploaded documents and the configured model key. It assists grading; it does not replace instructor judgment.",
+      "repoUrl": "https://github.com/kulsoomkoonj/Assignments-Evaluator",
+      "demoUrl": "https://assignments-evaluator.vercel.app",
       "featured": true
     },
     {
-      "slug": "omnitrader",
-      "category": "Agents",
-      "name": "Example: OmniTrader agent gates",
-      "status": "pilot",
-      "visibility": "private",
-      "tagline": "Illustrative portfolio example \u2014 replace with your own verified project.",
-      "problem": "Historical backtests overstate agents. The system needed live-market paper tests.",
+      "slug": "sehat-companion",
+      "category": "Product",
+      "name": "Sehat Companion — Weight Loss Tracker",
+      "status": "live",
+      "visibility": "public",
+      "tagline": "Calorie and nutrition tracker tailored for Pakistani cuisine, with an AI food scanner.",
+      "problem": "People tracking weight and meals need onboarding, hydration, and calorie estimates that match local foods, plus a way to scan a plate photo.",
       "architecture": [
-        "External signals + market data + agent analysis",
-        "Single LLM round-trip AnalyzeSignal path",
-        "Frozen gates, then paper forward-testing"
+        "Client-side single-page app with onboarding based on Mifflin-St Jeor BMR and TDEE calculations",
+        "Daily meal parser and Pakistani food estimates",
+        "Hydration tracking and calorie progress views stored in the browser",
+        "Food photo calorie scanner using Generative AI, with an offline fallback when no API key is set"
       ],
       "tools": [
-        "AI agents",
-        "evaluation",
-        "timing instrumentation"
+        "JavaScript",
+        "Generative AI",
+        "Computer Vision"
       ],
-      "outcome": "Example only. Not a claim of work completed by Kulsoom Shaikh.",
-      "limits": "Demo content inherited from the starter template. Replace before sharing professionally.",
+      "outcome": "Public GitHub project for a responsive nutrition tracker with AI-assisted food scanning.",
+      "limits": "Calorie estimates are guidance, not medical advice. Scanner results depend on the photo and the configured model key.",
+      "repoUrl": "https://github.com/kulsoomkoonj/weight-loss-tracker",
+      "demoUrl": "",
       "featured": true
     },
     {
-      "slug": "clinnote",
-      "category": "Clinical",
-      "name": "Example: ClinNote AI",
-      "status": "pilot",
-      "visibility": "private",
-      "tagline": "Illustrative portfolio example \u2014 replace with your own verified project.",
-      "problem": "Patients cannot read specialist notes; translation and summary must stay conservative.",
+      "slug": "enterprise-candidate-portal",
+      "category": "Enterprise",
+      "name": "Enterprise Candidate Portal",
+      "status": "live",
+      "visibility": "professional",
+      "tagline": "Full-stack candidate portal with authentication, REST APIs, and SQL Server.",
+      "problem": "An organization needed a secure web portal for candidate-facing workflows backed by authenticated APIs and a relational database.",
       "architecture": [
-        "Doctor / nurse / patient roles",
-        "Summarise and translate uploaded notes",
-        "AI augments; it does not replace judgment"
+        "Authenticated web application for candidate workflows",
+        "Backend REST APIs for portal operations",
+        "SQL Server persistence for application data",
+        "Role-aware access so users only reach the screens and actions they are allowed to use"
       ],
       "tools": [
-        "LLMs",
-        "Python",
-        "React",
-        "REST",
-        "JWT"
+        "Angular",
+        ".NET",
+        "REST APIs",
+        "SQL Server",
+        "IIS"
       ],
-      "outcome": "Example only. Not a claim of work completed by Kulsoom Shaikh.",
-      "limits": "Demo content inherited from the starter template. Replace before sharing professionally.",
+      "outcome": "Delivered as professional work. This page describes the system at a high level only.",
+      "limits": "Employer system. No source code, credentials, production database details, or candidate information are published here.",
+      "repoUrl": "",
+      "demoUrl": "",
+      "featured": true
+    },
+    {
+      "slug": "eslip-management-system",
+      "category": "Enterprise",
+      "name": "eSlip Management System",
+      "status": "live",
+      "visibility": "professional",
+      "tagline": "Enterprise eSlip generation, verification, and operational workflows with QR and PDF output.",
+      "problem": "Operations teams needed a reliable way to generate, verify, and manage digital eSlips instead of handling the process by hand.",
+      "architecture": [
+        "Angular front end for operational screens",
+        ".NET backend with REST APIs",
+        "SQL Server storage for eSlip records",
+        "QR and PDF generation for issuance and later verification"
+      ],
+      "tools": [
+        ".NET",
+        "Angular",
+        "REST APIs",
+        "SQL Server",
+        "IIS"
+      ],
+      "outcome": "Delivered as professional work. The public summary covers purpose and stack only.",
+      "limits": "Employer system. No source code, credentials, production database details, or operational records are published here.",
+      "repoUrl": "",
+      "demoUrl": "",
       "featured": false
     },
     {
-      "slug": "seq2seq",
-      "category": "NLP",
-      "name": "Example: Seq2Seq English\u2013Urdu NMT",
-      "status": "pilot",
-      "visibility": "private",
-      "tagline": "Illustrative portfolio example \u2014 replace with your own verified project.",
-      "problem": "Urdu is morphologically rich; translation quality needs a number, not a demo sentence.",
+      "slug": "onepay-payment-integration",
+      "category": "Enterprise",
+      "name": "OnePay Payment Integration",
+      "status": "live",
+      "visibility": "professional",
+      "tagline": "Secure payment gateway integration for an enterprise application workflow.",
+      "problem": "The product needed a payment step that could start a transaction, confirm the result, and keep the application state consistent.",
       "architecture": [
-        "Seq2Seq + attention",
-        "Transformer comparison",
-        "BLEU / ROUGE evaluation"
+        "Application flow that starts a payment and records the outcome",
+        "Backend REST integration with the payment gateway",
+        "Server-side handling of success, failure, and pending states",
+        "SQL Server updates tied to the completed payment result"
+      ],
+      "tools": [
+        ".NET",
+        "REST APIs",
+        "SQL Server",
+        "Angular"
+      ],
+      "outcome": "Delivered as professional work. This summary stays at the integration level.",
+      "limits": "Employer system. No merchant credentials, gateway secrets, production endpoints, or transaction data are published here.",
+      "repoUrl": "",
+      "demoUrl": "",
+      "featured": false
+    },
+    {
+      "slug": "sql-mcp-server",
+      "category": "MCP",
+      "name": "Read-Only SQL MCP Server",
+      "status": "pilot",
+      "visibility": "professional",
+      "tagline": "Model Context Protocol server for controlled, read-only access to SQL data.",
+      "problem": "AI tools needed a safe way to query SQL data without granting write access or exposing unrestricted database operations.",
+      "architecture": [
+        "Python MCP server that exposes a small set of read-only tools",
+        "Structured queries instead of free-form database access",
+        "Read-only operations so an agent can inspect data without changing it",
+        "Clear tool boundaries for natural-language and agentic AI clients"
       ],
       "tools": [
         "Python",
-        "PyTorch",
-        "Transformers",
-        "BLEU"
+        "Model Context Protocol (MCP)",
+        "SQL Server",
+        "Agentic AI"
       ],
-      "outcome": "Example only. Not a claim of work completed by Kulsoom Shaikh.",
-      "limits": "Demo content inherited from the starter template. Replace before sharing professionally.",
+      "outcome": "Professional MCP work that lets an AI client read approved SQL data through a controlled interface.",
+      "limits": "No connection strings, credentials, schema dumps, or production database details are published here.",
+      "repoUrl": "",
+      "demoUrl": "",
+      "featured": false
+    },
+    {
+      "slug": "elune-beauty-ai",
+      "category": "AI",
+      "name": "ELUNÉ Beauty AI",
+      "status": "pilot",
+      "visibility": "professional",
+      "tagline": "Beauty application that combines Generative AI and computer vision for recommendations.",
+      "problem": "Users needed product and routine recommendations that could use both conversational AI and visual input.",
+      "architecture": [
+        "Application flow for collecting user preferences and visual input",
+        "Computer vision step to interpret relevant image details",
+        "Generative AI step to produce recommendation text",
+        "User-facing results presented as practical suggestions"
+      ],
+      "tools": [
+        "Generative AI",
+        "Computer Vision",
+        "Python",
+        "JavaScript"
+      ],
+      "outcome": "Professional AI application work. This page describes the product idea and technical direction only.",
+      "limits": "Recommendations are assistive, not medical or dermatological advice. No private user data is published here.",
+      "repoUrl": "",
+      "demoUrl": "",
       "featured": false
     }
   ]

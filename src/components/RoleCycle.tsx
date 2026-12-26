@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const ROLES = ["Agentic AI engineer", "MCP builder", "LLM product developer", "Full-stack engineer"];
+const ROLES = ["Full-Stack Software Engineer", "Backend engineer", "Generative AI", "Agentic AI"];
 
 export function RoleCycle() {
   const [index, setIndex] = useState(0);

@@ -10,7 +10,7 @@ import { getServices } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Order an AI agent, WhatsApp bot, document assistant, or full-stack app from Kulsoom Shaikh.",
+  description: "Full-stack, backend, Generative AI, and Agentic AI work by Kulsoom Koonj.",
 };
 
 export default function ServicesPage() {
@@ -20,11 +20,11 @@ export default function ServicesPage() {
     <div className="container py-4 py-lg-5">
       <BackLink href="/" label="Back to Home" />
       <p className="kicker">Services</p>
-      <h1 className="h-display display-6 mb-2">Work you can order</h1>
+      <h1 className="h-display display-6 mb-2">What I build</h1>
       <p className="lede mb-4">{services.intro}</p>
 
       <section className="mb-5">
-        <h2 className="h-display h3 mb-4">How an order runs</h2>
+        <h2 className="h-display h3 mb-4">How the work runs</h2>
         <DeliveryPipeline stages={services.pipeline} />
       </section>
 
@@ -42,23 +42,25 @@ export default function ServicesPage() {
         <DeliveryChart title={services.chart.title} caption={services.chart.caption} bars={services.chart.bars} stats={services.stats} />
       </section>
 
-      <section className="mb-5">
-        <p className="kicker">Reviews</p>
-        <h2 className="h-display display-6 mb-2">Client feedback</h2>
-        <p className="lede mb-4">Written after the work was delivered.</p>
-        <CardReel label="Reviews" seconds={40} wide>
-         {services.reviews.map((review, index) => (
-  <ReviewCard review={review} key={index} />
-))}
-        </CardReel>
-      </section>
+      {services.reviews.length > 0 ? (
+        <section className="mb-5">
+          <p className="kicker">Reviews</p>
+          <h2 className="h-display display-6 mb-2">Client feedback</h2>
+          <p className="lede mb-4">Written after the work was delivered.</p>
+          <CardReel label="Reviews" seconds={40} wide>
+            {services.reviews.map((review, index) => (
+              <ReviewCard review={review} key={index} />
+            ))}
+          </CardReel>
+        </section>
+      ) : null}
 
       <section className="hero-panel p-4 p-lg-5">
-        <p className="kicker mb-2">Start an order</p>
-        <h2 className="h-display h3">Not sure which one?</h2>
-        <p className="text-secondary mb-3">Describe the job in a note. Fast reply available 24/7.</p>
-        <Link href="/contact?service=custom" className="btn btn-primary rounded-pill">
-          Send the job
+        <p className="kicker mb-2">Get in touch</p>
+        <h2 className="h-display h3">Looking for a Full-Stack, Backend, or AI engineer?</h2>
+        <p className="text-secondary mb-3">Send a note about the role or the project. GitHub and LinkedIn are on the contact page.</p>
+        <Link href="/contact" className="btn btn-primary rounded-pill">
+          Contact
         </Link>
       </section>
     </div>

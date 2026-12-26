@@ -1,15 +1,26 @@
 {
-  "fullName": "Kulsoom Shaikh",
-  "headline": "Full Stack Developer | AI & Web Applications",
+  "fullName": "Kulsoom Koonj",
+  "headline": "Full-Stack Software Engineer",
   "location": "Pakistan (Remote)",
   "availability": "open",
-  "summary": "I build modern websites, full-stack applications, and practical AI-powered solutions. This portfolio is being customized with my verified projects and experience.",
+  "summary": "Full-Stack Software Engineer at SIBA Testing Services since June 2025. I build full-stack and backend systems with Python, Angular, React, .NET, TypeScript, and SQL Server, and I work on Generative AI and Agentic AI products. I hold a BS in Software Engineering and I am targeting international and remote Full-Stack, Backend, Generative AI, and Agentic AI roles.",
   "specialties": [
     "Full-stack development",
-    "React & Next.js",
     "Backend APIs",
-    "AI applications",
-    "Database development"
+    "Generative AI",
+    "Agentic AI",
+    "Model Context Protocol (MCP)"
   ],
-  "links": []
+  "links": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/kulsoomkoonj",
+      "handle": "kulsoomkoonj"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/kulsoom-koonj/",
+      "handle": "kulsoom-koonj"
+    }
+  ]
 }

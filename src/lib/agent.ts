@@ -6,54 +6,6 @@ export type AgentTurn = { role: "user" | "assistant"; text: string };
 
 const nextSteps = ["See projects", "Her skills", "Contact her"];
 
-const cards: Record<string, { title: string; line: string; more: string }> = {
-  calix: {
-    title: "CALIX",
-    line: "CALIX is a desktop helper made of small agents. A person can check each action before it runs.",
-    more: "It stays on the computer. The code is private, so the site shows the plan, not the source.",
-  },
-  "jobmatch-ai": {
-    title: "JobMatch AI",
-    line: "JobMatch AI finds roles, reshapes a CV for that role, and keeps a person in charge of the application.",
-    more: "It uses official job APIs, not scraping. Nothing is sent until a person approves it. There is no public demo on this site.",
-  },
-  "glow-salon": {
-    title: "Glow salon bot",
-    line: "Glow is a WhatsApp bot for a beauty salon. It answers questions, books a visit, and can hand the chat to a person.",
-    more: "The staff also get a simple page for leads. This is a private client project.",
-  },
-  "whatsapp-mcp": {
-    title: "WhatsApp agent",
-    line: "This WhatsApp agent can use tools, like a database or files, instead of guessing the answer.",
-    more: "It also reads voice notes. The keys and private data are not on this site.",
-  },
-  "ai-cdss": {
-    title: "Clinic helper",
-    line: "AI-CDSS is a test clinic app. Doctors, nurses, pharmacists, and admins each have a role, and actions are logged.",
-    more: "It helps a clinician. It does not replace a doctor, and it is not a medical product.",
-  },
-  "agentic-rag": {
-    title: "StudyPilot",
-    line: "StudyPilot reads your documents first, then answers. It can also make a short quiz.",
-    more: "If the papers do not contain the answer, it should say so.",
-  },
-  omnitrader: {
-    title: "OmniTrader",
-    line: "OmniTrader tests trading agents on paper. About 400 practice trades, a 32% win rate, and a 1.4 profit factor.",
-    more: "These are practice results, not real profit.",
-  },
-  clinnote: {
-    title: "ClinNote",
-    line: "ClinNote turns a hard clinical note into plain words for a patient.",
-    more: "It only helps explain the note. It does not make the medical decision.",
-  },
-  seq2seq: {
-    title: "English to Urdu",
-    line: "This school project translates English to Urdu and scores the result with BLEU.",
-    more: "It is a study project, not a finished translator app.",
-  },
-};
-
 function has(text: string, words: string[]) {
   return words.some((word) => new RegExp(`(^|[^a-z])${word}([^a-z]|$)`, "i").test(text));
 }
@@ -66,41 +18,48 @@ function matchProject(text: string) {
   const work = getWork();
   return (
     work.find((item) => {
-      if (text.includes(item.slug)) return true;
-      if (item.slug === "jobmatch-ai" && has(text, ["jobmatch", "job match"])) return true;
-      if (item.slug === "whatsapp-mcp" && has(text, ["whatsapp", "database agent"])) return true;
-      if (item.slug === "ai-cdss" && has(text, ["cdss", "clinic", "clinical"])) return true;
-      if (item.slug === "agentic-rag" && has(text, ["rag", "studypilot", "study pilot"])) return true;
-      if (item.slug === "omnitrader" && has(text, ["omni", "trader", "trading"])) return true;
-      if (item.slug === "clinnote" && has(text, ["clinnote", "clinical note"])) return true;
-      if (item.slug === "seq2seq" && has(text, ["seq2seq", "urdu", "translation"])) return true;
-      if (item.slug === "calix" && text.includes("calix")) return true;
-      return text.includes(item.name.toLowerCase());
+      if (text.includes(item.slug.replace(/-/g, " ")) || text.includes(item.slug)) return true;
+      const name = item.name.toLowerCase();
+      if (text.includes(name)) return true;
+      if (item.slug === "ai-coding-studio" && has(text, ["coding studio", "ai coding"])) return true;
+      if (item.slug === "gradely-ai" && has(text, ["gradely", "assignment", "assignments", "evaluator"])) return true;
+      if (item.slug === "sehat-companion" && has(text, ["sehat", "calorie", "weight loss", "nutrition"])) return true;
+      if (item.slug === "enterprise-candidate-portal" && has(text, ["candidate portal", "candidate"])) return true;
+      if (item.slug === "eslip-management-system" && has(text, ["eslip", "e slip", "e-slip"])) return true;
+      if (item.slug === "onepay-payment-integration" && has(text, ["onepay", "payment"])) return true;
+      if (item.slug === "sql-mcp-server" && has(text, ["sql mcp", "mcp server", "read only sql"])) return true;
+      if (item.slug === "elune-beauty-ai" && has(text, ["elune", "eluné", "beauty"])) return true;
+      return false;
     }) ?? null
   );
 }
 
 function projectReply(slug: string, deeper: boolean): AgentReply {
-  const card = cards[slug];
   const item = getWork().find((work) => work.slug === slug);
-  if (!card || !item) return fallback();
-  return reply(deeper ? card.more : `${card.line}\n\nWant a little more, or the full story?`, [{ href: `/projects/${slug}`, label: "Full story" }], ["Tell me more", "See projects", "Contact her"], `project:${slug}`);
+  if (!item) return fallback();
+  const links: AgentLink[] = [{ href: `/projects/${slug}`, label: "Full story" }];
+  if (item.demoUrl) links.push({ href: item.demoUrl, label: "Live demo", external: true });
+  else if (item.repoUrl) links.push({ href: item.repoUrl, label: "GitHub", external: true });
+  const text = deeper
+    ? `${item.outcome}\n\n${item.limits}`
+    : `${item.name}: ${item.tagline}\n\nWant a little more, or the full story?`;
+  return reply(text, links.slice(0, 2), ["Tell me more", "See projects", "Contact her"], `project:${slug}`);
 }
 
 function projectList(): AgentReply {
-  const lines = ["calix", "jobmatch-ai", "glow-salon", "whatsapp-mcp", "ai-cdss", "agentic-rag", "omnitrader"]
-    .map((slug) => `• ${cards[slug].title}`)
+  const lines = getWork()
+    .map((item) => `• ${item.name}`)
     .join("\n");
   return reply(
-    `Here are the main projects. Tell me which one you want.\n\n${lines}`,
+    `Here are the projects on this site. Tell me which one you want.\n\n${lines}`,
     [{ href: "/projects", label: "All projects" }],
-    ["Salon bot", "Clinic app", "OmniTrader"],
+    ["Gradely AI", "AI Coding Studio", "SQL MCP"],
     "projects",
   );
 }
 
 function fallback(): AgentReply {
-  return reply("I can help with four things: her projects, her skills, her jobs, or how to contact her. Which one do you want?", [], nextSteps, "fallback");
+  return reply("I can help with four things: her projects, her skills, her work, or how to contact her. Which one do you want?", [], nextSteps, "fallback");
 }
 
 function normalize(raw: string) {
@@ -129,10 +88,10 @@ function smallTalk(text: string): AgentReply | null {
     return reply("Hello. I hope your day is going well. What would you like to know?", [], nextSteps, "chat");
   }
   if (has(text, ["your name", "who are you", "what are you"])) {
-    return reply("I am the assistant on Kulsoom Shaikh's website. I can answer everyday questions in simple words, and I know her projects, skills, and jobs.", [{ href: "/about", label: "About her" }], nextSteps, "chat");
+    return reply("I am the assistant on Kulsoom Koonj's website. I can answer everyday questions in simple words, and I know her projects, skills, and work.", [{ href: "/about", label: "About her" }], nextSteps, "chat");
   }
   if (has(text, ["help", "what can you do"])) {
-    return reply("I can do two things.\n\nI can explain simple ideas, like AI, MCP, or RAG.\nI can also show Kulsoom's projects, skills, jobs, and contact details.", [], ["What is MCP?", "See projects", "Contact her"], "chat");
+    return reply("I can do two things.\n\nI can explain simple ideas, like AI, MCP, or REST APIs.\nI can also show Kulsoom's projects, skills, work, and contact details.", [], ["What is MCP?", "See projects", "Contact her"], "chat");
   }
   if (has(text, ["joke"])) {
     return reply("A small one: I do not drink coffee, but I can still help you find the right project.\n\nWant to see her work?", [], ["See projects", "What is AI?"], "chat");
@@ -141,7 +100,7 @@ function smallTalk(text: string): AgentReply | null {
     return reply("I cannot see the weather from this page. I can still help you with Kulsoom's work, or with a simple tech question.", [], ["See projects", "What is AI?"], "chat");
   }
   if (has(text, ["your age", "how old", "her age"])) {
-    return reply("I do not share private details like age. She is an engineer and works remotely from Pakistan.", [{ href: "/about", label: "About her" }], ["See projects", "Contact her"], "chat");
+    return reply("I do not share private details like age. She is a Full-Stack Software Engineer and works from Pakistan, open to remote roles.", [{ href: "/about", label: "About her" }], ["See projects", "Contact her"], "chat");
   }
   return null;
 }
@@ -153,7 +112,7 @@ function findKnownSkill(text: string, groups: { items: { name: string; level: st
     let score = 0;
     if (text.includes(name)) score = name.length + 5;
     else {
-      const parts = name.split(/[^a-z0-9+#]+/).filter((part) => part.length >= 5 || ["c#", "rag", "mcp", "api", "sql"].includes(part));
+      const parts = name.split(/[^a-z0-9+#]+/).filter((part) => part.length >= 3 || ["c#", "mcp", "api", "sql", "iis"].includes(part));
       const hit = parts.find((part) => text.includes(part) || (part.endsWith("s") && text.includes(part.slice(0, -1))));
       if (hit) score = hit.length;
     }
@@ -166,37 +125,32 @@ function generalFact(text: string): AgentReply | null {
   const facts: { keys: string[]; text: string; suggestions: string[] }[] = [
     {
       keys: ["artificial intelligence", "what is ai", "what's ai"],
-      text: "AI is a computer system that can do work which usually needs a person, like reading text, choosing a next step, or answering a question.\n\nKulsoom builds AI that can use tools and follow clear rules.",
+      text: "AI is a computer system that can do work which usually needs a person, like reading text, choosing a next step, or answering a question.\n\nKulsoom builds Generative AI and Agentic AI features alongside full-stack products.",
       suggestions: ["What is MCP?", "See projects"],
     },
     {
-      keys: ["llm", "language model"],
-      text: "An LLM is an AI that is trained on a lot of text, so it can write and answer in normal language.\n\nKulsoom uses LLMs inside agents, chat bots, and document search.",
-      suggestions: ["What is RAG?", "See projects"],
+      keys: ["llm", "language model", "generative ai"],
+      text: "Generative AI uses models that can write, summarize, or evaluate text and other content.\n\nKulsoom uses Generative AI in public projects such as Gradely AI and Sehat Companion.",
+      suggestions: ["Gradely AI", "See projects"],
     },
     {
       keys: ["mcp", "model context protocol"],
-      text: "MCP is a way for an AI to use a tool safely, like a database or a file store, instead of guessing.\n\nKulsoom builds MCP servers, including ones for WhatsApp and storage.",
-      suggestions: ["WhatsApp agent", "See projects"],
+      text: "MCP is a way for an AI to use a tool safely, like a database, instead of guessing.\n\nKulsoom built a read-only SQL MCP server for controlled data access.",
+      suggestions: ["SQL MCP", "See projects"],
     },
     {
-      keys: ["rag", "retrieval"],
-      text: "RAG means the AI reads the right documents first, then answers from those documents. This keeps the answer closer to the source.\n\nHer StudyPilot project works this way.",
-      suggestions: ["StudyPilot", "See projects"],
-    },
-    {
-      keys: ["ai agent", "what is an agent", "what is agent"],
-      text: "An agent is an AI that can take steps, not only reply once. It can call a tool, check the result, and then continue.\n\nThat is the kind of system Kulsoom builds.",
+      keys: ["ai agent", "what is an agent", "what is agent", "agentic"],
+      text: "An agent is an AI that can take steps, not only reply once. It can call a tool, check the result, and then continue.\n\nThat is the kind of system Kulsoom builds, including approval-gated coding workflows.",
       suggestions: ["See projects", "What is MCP?"],
     },
     {
-      keys: ["api"],
-      text: "An API is a door between two programs. One program asks for data, and the other sends it back in a clear format.\n\nKulsoom builds APIs for web apps and for AI tools.",
+      keys: ["api", "rest"],
+      text: "An API is a door between two programs. One program asks for data, and the other sends it back in a clear format.\n\nKulsoom builds REST APIs for web apps and backend services.",
       suggestions: ["Her skills", "See projects"],
     },
     {
       keys: ["portfolio"],
-      text: "A portfolio is a site that shows a person's work. This one shows Kulsoom's projects, skills, jobs, and certificates.",
+      text: "A portfolio is a site that shows a person's work. This one shows Kulsoom Koonj's projects, skills, and current role.",
       suggestions: ["See projects", "Contact her"],
     },
   ];
@@ -212,7 +166,7 @@ export function answerPortfolio(raw: string, history: AgentTurn[] = [], topic = 
   const site = getSite();
   const skills = getSkills();
   const { roles } = getExperience();
-  const { degrees, certifications } = getEducation();
+  const { degrees } = getEducation();
   const more = text.split(" ").filter(Boolean).length <= 5 && has(text, ["more", "yes", "yeah", "sure", "detail", "deeper", "go on", "continue", "tell me"]);
   const project = matchProject(text);
   const chat = smallTalk(text);
@@ -242,63 +196,74 @@ export function answerPortfolio(raw: string, history: AgentTurn[] = [], topic = 
   }
 
   if (more && topic === "projects") {
-    return reply("Which project should I explain: the salon bot, the clinic app, or OmniTrader?", [{ href: "/projects", label: "All projects" }], ["Salon bot", "Clinic app", "OmniTrader"], "projects");
+    return reply("Which project should I explain: Gradely AI, AI-Coding-Studio, or the SQL MCP server?", [{ href: "/projects", label: "All projects" }], ["Gradely AI", "AI Coding Studio", "SQL MCP"], "projects");
   }
 
-  if (more && topic === "experience") return projectReply("omnitrader", false);
+  if (more && topic === "experience") {
+    const role = roles[0];
+    return reply(
+      role
+        ? `${role.role} at ${role.company} since ${role.startDate}.`
+        : "She is a Full-Stack Software Engineer at SIBA Testing Services.",
+      [{ href: "/about", label: "About her" }],
+      ["See projects", "Contact her"],
+      "experience",
+    );
+  }
 
   if (more && topic === "skills") {
-    return reply("The skills page lists every tool. Core means she uses it every day. Strong means she has shipped with it.", [{ href: "/skills", label: "All skills" }], ["See projects", "Contact her"], "skills");
+    return reply("The skills page lists every verified tool. Core means she uses it in day-to-day work. Strong means she has shipped with it.", [{ href: "/skills", label: "All skills" }], ["See projects", "Contact her"], "skills");
   }
 
   if (project && !has(text, ["all project", "see project", "show project", "projects"])) {
     return projectReply(project.slug, more && topic === `project:${project.slug}`);
   }
 
-  if ((text === "1" || has(text, ["first"])) && topic === "projects") return projectReply("calix", false);
-  if ((text === "2" || has(text, ["second"])) && topic === "projects") return projectReply("jobmatch-ai", false);
-  if ((text === "3" || has(text, ["third"])) && topic === "projects") return projectReply("whatsapp-mcp", false);
+  if ((text === "1" || has(text, ["first"])) && topic === "projects") return projectReply("ai-coding-studio", false);
+  if ((text === "2" || has(text, ["second"])) && topic === "projects") return projectReply("gradely-ai", false);
+  if ((text === "3" || has(text, ["third"])) && topic === "projects") return projectReply("sehat-companion", false);
 
   if (has(text, ["service", "services", "order", "orders", "kaam", "client"])) {
     return reply(
-      "Yes. AI & Full Stack Studio is led by Kulsoom. She takes orders for AI agents and MCP servers, WhatsApp bots, document assistants, full-stack websites, APIs, Android, Figma screens, Mendix tools, and LLM checks.\n\nOpen Services, pick one, and send the order form. Fast reply available 24/7, with the scope.",
+      "Kulsoom builds full-stack web applications, backend APIs, Generative AI features, and Agentic AI or MCP systems. She is open to international and remote roles.\n\nOpen Services for the focus areas, or send a note on the contact page.",
       [
         { href: "/services", label: "Services" },
-        { href: "/contact", label: "Send an order" },
+        { href: "/contact", label: "Contact" },
       ],
-      ["WhatsApp bot", "See projects"],
+      ["See projects", "Contact her"],
       "services",
     );
   }
 
   if (has(text, ["contact", "email", "hire", "reach", "freelance", "available", "linkedin", "github"])) {
+    const github = profile.links.find((link) => link.label === "GitHub");
+    const linkedin = profile.links.find((link) => link.label === "LinkedIn");
+    const links: AgentLink[] = [{ href: "/contact", label: "Contact" }];
+    if (github) links.push({ href: github.href, label: "GitHub", external: true });
+    else if (linkedin) links.push({ href: linkedin.href, label: "LinkedIn", external: true });
     return reply(
-      `${profile.fullName.split(" ")[0]} is open to remote jobs and some freelance work.\n\nSend a note on the contact page. Fast reply available 24/7. GitHub and LinkedIn are here too.`,
-      [
-        { href: "/contact", label: "Contact" },
-        { href: "/projects", label: "Projects" },
-        { href: "/contact", label: "Contact" },
-      ],
-      ["See projects"],
+      `${profile.fullName.split(" ")[0]} is open to international and remote Full-Stack, Backend, Generative AI, and Agentic AI roles.\n\nSend a note on the contact page. GitHub and LinkedIn are listed there too.`,
+      links.slice(0, 2),
+      ["See projects", "Contact her"],
       "contact",
     );
   }
 
   if (has(text, ["cv", "resume"])) {
-    return reply("Her CV is a PDF. You can download it here.", [{ href: site.cvPath, label: "Download CV", external: true }], ["See projects", "Contact her"], "cv");
+    if (site.cvPath) {
+      return reply("Her CV is a PDF. You can download it here.", [{ href: site.cvPath, label: "Download CV", external: true }], ["See projects", "Contact her"], "cv");
+    }
+    return reply("A CV file is not published on this site yet. You can use GitHub, LinkedIn, or the contact page.", [{ href: "/contact", label: "Contact" }], ["See projects", "Her skills"], "cv");
   }
 
   const asksSpoken = has(text, ["speak", "spoken", "boli", "mother tongue"]);
   const asksCode = has(text, ["full stack", "fullstack", "programming", "coding", "frontend", "backend", "framework", "language", "languages", "konse", "konsi", "python", "typescript", "javascript"]);
-  const asksAi = has(text, ["ai", "ml", "llm", "agent", "agents", "machine learning", "deep learning", "nlp", "model"]);
+  const asksAi = has(text, ["ai", "ml", "llm", "agent", "agents", "machine learning", "computer vision", "generative"]);
 
   if (asksAi && (asksCode || has(text, ["skill", "skills", "tool", "tools"]))) {
-    const aiNames = new Set(
-      skills.groups.filter((group) => group.id === "agents-llms" || group.id === "ml-cv").flatMap((group) => group.items.map((item) => item.name)),
-    );
-    const tools = ["LangChain", "LangGraph", "LlamaIndex", "OpenAI API", "Hugging Face", "Ollama", "PyTorch", "TensorFlow", "Scikit-learn", "Transformers"].filter((name) => aiNames.has(name));
+    const aiNames = skills.groups.find((group) => group.id === "ai")?.items.map((item) => item.name) ?? [];
     return reply(
-      `For AI work, Kulsoom writes in Python. She also uses TypeScript and JavaScript when the agent needs a website or an API.\n\nAI tools she uses:\n\n• ${tools.join("\n• ")}`,
+      `For AI work, Kulsoom writes in Python and JavaScript. She also uses TypeScript when the product needs a website or an API.\n\nAI skills on her list:\n\n• ${aiNames.join("\n• ")}`,
       [{ href: "/skills", label: "All skills" }],
       ["See projects", "Full-stack languages"],
       "skills",
@@ -310,16 +275,14 @@ export function answerPortfolio(raw: string, history: AgentTurn[] = [], topic = 
   }
 
   if (asksCode) {
-    const stack = skills.groups.find((group) => group.id === "stack");
-    const delivery = skills.groups.find((group) => group.id === "delivery");
-    const names = new Set([...(stack?.items ?? []), ...(delivery?.items ?? [])].map((item) => item.name));
-    const languages = ["Python", "TypeScript", "JavaScript", "C# / ASP.NET Core", "Java / Spring Boot"].filter((name) => names.has(name));
+    const names = new Set(skills.groups.flatMap((group) => group.items.map((item) => item.name)));
+    const languages = ["Python", "TypeScript", "JavaScript", ".NET"].filter((name) => names.has(name));
     const screens = ["React", "Next.js", "Angular"].filter((name) => names.has(name));
-    const servers = ["FastAPI", "Node.js"].filter((name) => names.has(name));
-    const data = ["PostgreSQL", "SQL Server", "MySQL"].filter((name) => names.has(name));
+    const servers = ["FastAPI", ".NET"].filter((name) => names.has(name));
+    const data = ["SQL Server", "REST APIs"].filter((name) => names.has(name));
     const join = (items: string[]) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`);
     return reply(
-      `For full-stack work, Kulsoom writes in:\n\n• ${languages.join("\n• ")}\n\nShe builds screens with ${join(screens)}. On the server she uses ${join(servers)}. For data she uses ${join(data)}.`,
+      `For full-stack work, Kulsoom writes in:\n\n• ${languages.join("\n• ")}\n\nShe builds screens with ${join(screens)}. On the server she uses ${join(servers)}. For data and APIs she uses ${join(data)}.`,
       [{ href: "/skills", label: "All skills" }],
       ["Her skills", "See projects"],
       "skills",
@@ -330,11 +293,11 @@ export function answerPortfolio(raw: string, history: AgentTurn[] = [], topic = 
     const daily = skills.groups
       .flatMap((group) => group.items)
       .filter((item) => item.level === "core")
-      .slice(0, 6)
+      .slice(0, 8)
       .map((item) => item.name)
       .join(", ");
     return reply(
-      `Every day she uses ${daily}.\n\nShe also builds WhatsApp bots and checks AI answers with real tests. She speaks ${skills.spokenLanguages.join(", ")}.\n\nWant the full skill list?`,
+      `Every day she uses ${daily}.\n\nShe also works with Generative AI, Agentic AI, MCP, and computer vision. She speaks ${skills.spokenLanguages.join(", ")}.\n\nWant the full skill list?`,
       [{ href: "/skills", label: "All skills" }],
       ["See projects", "Contact her"],
       "skills",
@@ -343,15 +306,15 @@ export function answerPortfolio(raw: string, history: AgentTurn[] = [], topic = 
 
   if (has(text, ["experience", "job", "jobs", "role", "career", "company"])) {
     const lines = roles
-      .map((role) => `• ${role.role.split("/")[0].trim()} at ${role.company.split("—")[0].trim()} (${role.startDate}–now)`)
+      .map((role) => `• ${role.role} at ${role.company} (${role.startDate}–${role.current ? "now" : role.endDate ?? ""})`)
       .join("\n");
     return reply(
-      `She has three paths:\n\n${lines}\n\nThe OmniTrader numbers are practice trades, not real profit.\n\nThe jobs page is hidden for now. You can download her CV or send a note.`,
+      `Current work:\n\n${lines || "• Full-Stack Software Engineer at SIBA Testing Services (2025-06–now)"}\n\nShe is targeting international and remote Full-Stack, Backend, Generative AI, and Agentic AI roles.`,
       [
-        { href: site.cvPath, label: "Download CV", external: true },
+        { href: "/about", label: "About her" },
         { href: "/contact", label: "Contact" },
       ],
-      ["OmniTrader", "Her skills", "Contact her"],
+      ["See projects", "Her skills", "Contact her"],
       "experience",
     );
   }
@@ -359,7 +322,7 @@ export function answerPortfolio(raw: string, history: AgentTurn[] = [], topic = 
   if (has(text, ["education", "degree", "university", "certificate", "school", "study"])) {
     const study = degrees.map((degree) => `• ${degree.credential}, ${degree.institution}`).join("\n");
     return reply(
-      `${study}\n\nShe also has ${certifications.length} certificates, from Anthropic, micro1, Microsoft, and others.`,
+      study || "• BS in Software Engineering",
       [{ href: "/about", label: "About her" }],
       ["Her skills", "See projects"],
       "education",
@@ -368,7 +331,7 @@ export function answerPortfolio(raw: string, history: AgentTurn[] = [], topic = 
 
   if (has(text, ["project", "projects", "portfolio", "built", "build"])) {
     if (topic === "projects") {
-      return reply("The list is just above. Which one should I explain: the salon bot, the clinic app, or OmniTrader?", [{ href: "/projects", label: "All projects" }], ["Salon bot", "Clinic app", "OmniTrader"], "projects");
+      return reply("The list is just above. Which one should I explain: Gradely AI, AI-Coding-Studio, or Sehat Companion?", [{ href: "/projects", label: "All projects" }], ["Gradely AI", "AI Coding Studio", "Sehat Companion"], "projects");
     }
     return projectList();
   }
@@ -377,22 +340,22 @@ export function answerPortfolio(raw: string, history: AgentTurn[] = [], topic = 
     const askedBefore = history.some((turn) => turn.role === "user" && has(turn.text.toLowerCase(), ["who", "about", "hello", "hi"]));
     return reply(
       askedBefore
-        ? "I am still here. Do you want projects, skills, jobs, or her contact details?"
-        : `Hi. I am Kulsoom's site assistant.\n\nShe builds AI agents, chat tools, and websites. She works remotely from ${profile.location}.\n\nWhat do you want to know?`,
+        ? "I am still here. Do you want projects, skills, her work, or her contact details?"
+        : `Hi. I am Kulsoom's site assistant.\n\nShe is a Full-Stack Software Engineer at SIBA Testing Services. She works from ${profile.location} and is open to international and remote roles.\n\nWhat do you want to know?`,
       [{ href: "/about", label: "About her" }],
       nextSteps,
       "about",
     );
   }
 
-  if (more) return reply("Tell me which part you want: a project, her skills, her jobs, or how to contact her.", [], nextSteps, topic || "fallback");
+  if (more) return reply("Tell me which part you want: a project, her skills, her work, or how to contact her.", [], nextSteps, topic || "fallback");
 
   const looseFact = generalFact(text);
   if (looseFact) return looseFact;
 
   if (ability) {
     return reply(
-      "That one is not on her skill list.\n\nYes for the work she does: she builds agents, and she writes Python, TypeScript, and JavaScript.",
+      "That one is not on her skill list.\n\nYes for the work she does: she writes Python, TypeScript, and JavaScript, and she builds full-stack, backend, and AI systems.",
       [{ href: "/skills", label: "All skills" }],
       ["Full-stack languages", "See projects"],
       "skills",
@@ -400,7 +363,7 @@ export function answerPortfolio(raw: string, history: AgentTurn[] = [], topic = 
   }
 
   return reply(
-    "I can explain simple ideas like AI, MCP, and RAG, and I know Kulsoom's projects, skills, jobs, and contact details. What should we look at?",
+    "I can explain simple ideas like AI, MCP, and REST APIs, and I know Kulsoom's projects, skills, work, and contact details. What should we look at?",
     [],
     ["What is AI?", "See projects", "Contact her"],
     "fallback",

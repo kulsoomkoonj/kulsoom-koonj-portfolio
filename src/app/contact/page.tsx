@@ -6,7 +6,7 @@ import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Email Kulsoom Shaikh about remote roles, MCP systems, and selected freelance.",
+  description: "Contact Kulsoom Koonj about international and remote Full-Stack, Backend, Generative AI, and Agentic AI roles.",
 };
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
@@ -22,12 +22,12 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       <BackLink href="/" label="Back to Home" />
       <div className="contact-layout">
         <section className="contact-intro">
-          <p className="kicker">{ordering ? "Order" : "Contact"}</p>
-          <h1 className="h-display display-6 mb-2">{orderHeading ? `Order: ${orderHeading}` : "Start a conversation"}</h1>
+          <p className="kicker">Contact</p>
+          <h1 className="h-display display-6 mb-2">{orderHeading ? `Ask about: ${orderHeading}` : "Start a conversation"}</h1>
           <p className="text-secondary mb-3">
             {ordering
-              ? "Describe the job. Kulsoom replies with scope and a timeline."
-              : `${site.studioLead}. Remote roles, service orders, and selected freelance.`}
+              ? "Describe the role or the project. Kulsoom can reply with next steps."
+              : `${site.studioLead}. International and remote roles, plus selected project conversations.`}
           </p>
           <p className="kicker mb-2">{site.studioLabel}</p>
           <p className="footer-availability mb-2">{site.availabilityLabel}</p>
@@ -38,7 +38,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <section className="contact-card">
           <p className="kicker mb-2">Email</p>
           <h2 className="h4 h-display mb-1">Write a note</h2>
-          <p className="text-secondary mb-4">Once an email address is configured, this opens a prepared email in your mail app.</p>
+          <p className="text-secondary mb-4">This opens a prepared email in your mail app. You can also reach Kulsoom on GitHub or LinkedIn.</p>
           <ContactForm serviceTitle={ordering} />
         </section>
       </div>

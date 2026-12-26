@@ -34,16 +34,20 @@ function portfolioFacts() {
     `Reply time: ${site.replyLabel}`,
     `Summary: ${profile.summary}`,
     `Spoken languages: ${skills.spokenLanguages.join(", ")}`,
-    `Email: Contact details not yet provided`,
-    `GitHub: /projects`,
-    `LinkedIn: /contact`,
+    `Email: Use the contact page. No public email is listed in the site content.`,
+    `GitHub: ${profile.links.find((link) => link.label === "GitHub")?.href ?? "https://github.com/kulsoomkoonj"}`,
+    `LinkedIn: ${profile.links.find((link) => link.label === "LinkedIn")?.href ?? "https://www.linkedin.com/in/kulsoom-koonj/"}`,
     `CV: ${site.cvPath}`,
     "No public phone number.",
-    "This is a personal studio led by Kulsoom, not a large agency with a separate team.",
+    "This is Kulsoom Koonj's personal portfolio, not an agency.",
+    "Current role: Full-Stack Software Engineer at SIBA Testing Services since June 2025.",
+    "Education: BS in Software Engineering.",
+    "She is targeting international and remote Full-Stack, Backend, Generative AI, and Agentic AI roles.",
     "",
-    "She builds both AI websites and full-stack websites.",
-    "AI work is mainly Python. TypeScript and JavaScript are used when the agent needs a website or an API.",
-    "Full-stack screens: React, Next.js, Angular. Servers: FastAPI, Node.js. Also C# / ASP.NET Core and Java / Spring Boot. Data: PostgreSQL, SQL Server, MySQL.",
+    "She builds full-stack websites, backend APIs, Generative AI features, and Agentic AI / MCP systems.",
+    "Verified skills only: Python, Angular, React, .NET, TypeScript, JavaScript, SQL Server, REST APIs, FastAPI, Next.js, Agentic AI, Generative AI, Model Context Protocol (MCP), Computer Vision, Git, GitHub, IIS.",
+    "Do not mention LangChain, LangGraph, LlamaIndex, CrewAI, or any skill that is not on that list.",
+    "Employer projects must stay high-level. Never invent confidential code, credentials, production database details, or candidate information.",
     "",
     "Skills (core = every day, strong = shipped, working = used on a real project):",
     skillLines,
@@ -55,7 +59,7 @@ function portfolioFacts() {
     study,
     `Certificates: ${certs}`,
     "",
-    "Freelance services she takes orders for. She does not sell live trading or medical products.",
+    "Focus areas she can discuss for roles or selected project work:",
     serviceLines,
     "Services page: /services",
     "",
@@ -114,20 +118,20 @@ export function replyFromModel(raw: string): AgentReply | null {
   return { text, links, suggestions, topic };
 }
 
-const instructions = `You are the assistant on Kulsoom Shaikh's portfolio. Visitors write in English or Roman Urdu. Reply in easy English.
+const instructions = `You are the assistant on Kulsoom Koonj's portfolio. Visitors write in English or Roman Urdu. Reply in easy English.
 
 Answer the question they actually asked. A yes/no question starts with Yes or No. Do not paste a skill list unless they asked which skills, tools, or languages.
 
 When they ask which full-stack languages she knows, the answer must include all four groups below. Do not stop after the language names.
-Languages: Python, TypeScript, JavaScript, C#, Java.
+Languages: Python, TypeScript, JavaScript, .NET.
 Screens: React, Next.js, Angular.
-Servers: FastAPI, Node.js, ASP.NET Core, Spring Boot.
-Data: PostgreSQL, SQL Server, MySQL.
+Servers: FastAPI, .NET.
+Data: SQL Server, REST APIs.
 Use a short heading and bullets for each group. Do not use markdown or asterisks.
 
 If the facts say she can do it, say yes. If it is not in the facts, say it is not on her list. Never invent a skill, job, number, age, or phone number.
-
-OmniTrader results are practice trades only. Never call them live profit.
+Never mention LangChain, LangGraph, LlamaIndex, or CrewAI.
+Never share confidential employer code, credentials, production database details, or candidate information.
 
 Use only these facts:
 ${portfolioFacts()}
@@ -135,7 +139,7 @@ ${portfolioFacts()}
 Return JSON only:
 {"text":"short answer","links":[{"href":"/projects","label":"See projects"}],"suggestions":["Her skills","Contact her"],"topic":"projects"}
 topic is one of: skills, projects, services, experience, contact, about, chat, general, education.
-If they ask what she can build for a client, or how to order, list the freelance services and link /services. Do not offer live trading or medical products.
+If they ask what she can build, list the focus areas and link /services.
 links href must be copied from the facts. At most 2 links and 3 suggestions.`;
 
 export async function askModel(message: string, history: AgentTurn[]): Promise<AgentReply | null> {

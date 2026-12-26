@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
 
-      { url: "/brand/ks-mark.svg", type: "image/svg+xml" },
+      { url: "/brand/kk-mark.svg", type: "image/svg+xml" },
     ],
 
   },
@@ -40,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     jobTitle: profile.headline,
 
     url: (process.env.NEXT_PUBLIC_SITE_URL || "https://example.com"),
-    sameAs: [],
+    sameAs: profile.links.map((link) => link.href),
   };
 
   return (
