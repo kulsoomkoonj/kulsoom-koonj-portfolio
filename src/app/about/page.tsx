@@ -3,17 +3,19 @@ import Link from "next/link";
 import { BackLink } from "@/components/BackLink";
 import { LanguageReel } from "@/components/LanguageReel";
 import { Logo } from "@/components/Logo";
-import { getEducation, getProfile, getSite, getSkills } from "@/lib/content";
+import { getEducation, getExperience, getProfile, getSite } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "AI & Full Stack Studio led by Kulsoom Shaikh. Agentic AI systems and full-stack products in Python, TypeScript, React, and Angular.",
+  description:
+    "Kulsoom Koonj is a Full-Stack Software Engineer at SIBA Testing Services. BS in Software Engineering. Open to international and remote Full-Stack, Backend, Generative AI, and Agentic AI roles.",
 };
 
 export default function AboutPage() {
   const profile = getProfile();
   const site = getSite();
- 
+  const { degrees } = getEducation();
+  const { roles } = getExperience();
 
   return (
     <div className="container py-4 py-lg-5">
@@ -32,17 +34,20 @@ export default function AboutPage() {
         </div>
         <div className="col-lg-8">
           <div className="about-copy h-100">
-            <p className="lede mb-3">I’m Kulsoom Shaikh. Welcome to my developer portfolio, currently being personalized with my own work and experience.</p>
-            <p className="text-secondary mb-0">Explore the project examples to see the kind of work this portfolio can showcase. My verified projects, education and contact details will be added here.</p>
+            <p className="lede mb-3">I’m Kulsoom Koonj, a Full-Stack Software Engineer at SIBA Testing Services since June 2025.</p>
+            <p className="text-secondary mb-3">{profile.summary}</p>
+            <p className="text-secondary mb-0">
+              This portfolio shows public projects and high-level professional work. Employer systems are described without confidential code, credentials, production database details, or candidate information.
+            </p>
           </div>
         </div>
       </div>
 
       <section className="about-practice row g-3 my-4">
         {[
-          ["Agents", "MCP servers, tool use, and RAG pipelines for workflows that have to be checked."],
-          ["Product", "WhatsApp bots, clinic prototypes, and API-driven web apps shipped with an operator in the loop."],
-          ["Engineering", "Requirements written down, tests on the path, and a record when an agent is allowed to act."],
+          ["Full-stack", "Angular, React, Next.js, .NET, and REST APIs for product and enterprise applications."],
+          ["Backend", "SQL Server, FastAPI, and IIS-hosted services with clear API boundaries."],
+          ["AI", "Generative AI, Agentic AI, Model Context Protocol, and computer vision features."],
         ].map(([title, copy]) => (
           <div className="col-md-4" key={title}>
             <article className="stat-card p-4 h-100">
@@ -53,9 +58,43 @@ export default function AboutPage() {
         ))}
       </section>
 
+      <section className="py-2 mb-4">
+        <p className="kicker">Experience</p>
+        <h2 className="h-display h3 mb-3">Current role</h2>
+        {roles.map((role) => (
+          <article className="stat-card p-4 mb-3" key={role.id ?? role.company}>
+            <h3 className="h5 mb-1">{role.role}</h3>
+            <p className="text-secondary mb-2">
+              {role.company}
+              {role.location ? ` · ${role.location}` : ""}
+              {` · ${role.startDate}${role.current ? " – present" : role.endDate ? ` – ${role.endDate}` : ""}`}
+            </p>
+            <ul className="mb-0">
+              {role.highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </section>
+
+      <section className="py-2 mb-4">
+        <p className="kicker">Education</p>
+        <h2 className="h-display h3 mb-3">Degree</h2>
+        {degrees.map((degree) => (
+          <article className="stat-card p-4" key={degree.id ?? degree.credential}>
+            <h3 className="h5 mb-1">{degree.credential}</h3>
+            <p className="text-secondary mb-0">
+              {degree.institution}
+              {degree.startDate || degree.endDate ? ` · ${degree.startDate ?? ""}${degree.endDate ? ` – ${degree.endDate}` : ""}` : ""}
+            </p>
+          </article>
+        ))}
+      </section>
+
       <section className="py-2">
         <p className="kicker">Stack</p>
-        <h2 className="h-display h3 mb-3">Languages I ship with</h2>
+        <h2 className="h-display h3 mb-3">Languages and frameworks I ship with</h2>
         <LanguageReel />
       </section>
 

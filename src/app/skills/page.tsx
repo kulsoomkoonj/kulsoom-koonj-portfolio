@@ -5,7 +5,7 @@ import { getSkills } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Skills",
-  description: "Skill cards for agents, MCP, ML, and full-stack delivery.",
+  description: "Verified skills for Kulsoom Koonj: Python, Angular, React, .NET, TypeScript, JavaScript, SQL Server, REST APIs, FastAPI, Next.js, Agentic AI, Generative AI, MCP, Computer Vision, Git, GitHub, and IIS.",
 };
 
 export default function SkillsPage() {

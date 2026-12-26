@@ -1,4 +1,13 @@
 {
-  "degrees": [],
+  "degrees": [
+    {
+      "id": "bs-se",
+      "credential": "BS in Software Engineering",
+      "institution": "Sukkur IBA University",
+      "field": "Software Engineering",
+      "startDate": "2020",
+      "endDate": "2024"
+    }
+  ],
   "certifications": []
 }

@@ -1,17 +1,17 @@
 {
-  "intro": "Explore services and discuss your project requirements. Contact details can be configured before publishing.",
+  "intro": "I build full-stack products, backend APIs, and AI features for teams hiring remotely or internationally.",
   "pipeline": [
     {
       "title": "Discover",
-      "copy": "We write down who will use it, and what done looks like, before anything is built.",
+      "copy": "Clarify the users, the constraints, and what done looks like before implementation starts.",
       "lines": [
         {
           "kind": "run",
-          "text": "running stage 01 \u00b7 Discover"
+          "text": "running stage 01 · Discover"
         },
         {
           "kind": "step",
-          "text": "asking who will use it"
+          "text": "identifying users and constraints"
         },
         {
           "kind": "step",
@@ -25,19 +25,19 @@
     },
     {
       "title": "Design",
-      "copy": "Screens and the tools an agent may call are agreed before production code.",
+      "copy": "Agree the screens, APIs, and data model before production code.",
       "lines": [
         {
           "kind": "run",
-          "text": "running stage 02 \u00b7 Design"
+          "text": "running stage 02 · Design"
         },
         {
           "kind": "step",
-          "text": "sketching the screen"
+          "text": "sketching the screen and API"
         },
         {
           "kind": "step",
-          "text": "listing tools the agent may call"
+          "text": "listing the data the feature needs"
         },
         {
           "kind": "ok",
@@ -47,11 +47,11 @@
     },
     {
       "title": "Build",
-      "copy": "Small pieces you can try, with the important path tested, and progress each week.",
+      "copy": "Ship small, reviewable pieces, with the important path tested.",
       "lines": [
         {
           "kind": "run",
-          "text": "running stage 03 \u00b7 Build"
+          "text": "running stage 03 · Build"
         },
         {
           "kind": "step",
@@ -63,17 +63,17 @@
         },
         {
           "kind": "ok",
-          "text": "weekly progress you can see"
+          "text": "progress you can review"
         }
       ]
     },
     {
       "title": "Hand over",
-      "copy": "The build is deployed, walked through, and left with you. Launch is the handover, not a surprise.",
+      "copy": "Deploy, walk through the system, and leave the code and notes with the team.",
       "lines": [
         {
           "kind": "run",
-          "text": "running stage 04 \u00b7 Hand over"
+          "text": "running stage 04 · Hand over"
         },
         {
           "kind": "step",
@@ -91,31 +91,23 @@
     }
   ],
   "chart": {
-    "title": "Where the written-up projects sit",
-    "caption": "Illustrative project categories in this starter template. Replace examples with your own work.",
+    "title": "Where the selected projects sit",
+    "caption": "Public projects and high-level professional work shown on this site.",
     "bars": [
       {
-        "label": "Agents",
-        "count": 2
+        "label": "Public AI products",
+        "count": 3
       },
       {
-        "label": "Clinical prototypes",
-        "count": 2
-      },
-      {
-        "label": "NLP",
-        "count": 2
-      },
-      {
-        "label": "Messaging",
-        "count": 1
+        "label": "Enterprise systems",
+        "count": 3
       },
       {
         "label": "MCP",
         "count": 1
       },
       {
-        "label": "Product",
+        "label": "Applied AI",
         "count": 1
       }
     ]
@@ -123,134 +115,56 @@
   "stats": [],
   "items": [
     {
-      "id": "agents",
-      "title": "AI agents and MCP servers",
-      "summary": "An agent that calls real tools, with a record of what it did.",
+      "id": "fullstack",
+      "title": "Full-stack web applications",
+      "summary": "Screens, APIs, and data stores shipped as one product.",
       "includes": [
-        "Tools for files, databases, and APIs",
-        "A person can approve a step before it runs",
-        "An MCP server other apps can call"
+        "Angular, React, or Next.js interfaces",
+        ".NET, FastAPI, or JavaScript backends",
+        "SQL Server and REST APIs"
       ],
-      "proof": "CALIX and the WhatsApp MCP agent",
-      "proofHref": "/projects/whatsapp-mcp",
-      "icon": "agents"
+      "proof": "Enterprise Candidate Portal",
+      "proofHref": "/projects/enterprise-candidate-portal",
+      "icon": "code"
     },
     {
-      "id": "whatsapp",
-      "title": "WhatsApp AI bots",
-      "summary": "A bot for booking, FAQs, voice notes, and handoff to a person.",
+      "id": "backend",
+      "title": "Backend APIs and integrations",
+      "summary": "REST services, persistence, and third-party integrations with clear boundaries.",
       "includes": [
-        "Booking, reminders, and lead capture",
-        "Answers from your own information",
-        "Staff take over when the bot should stop"
+        "REST APIs",
+        "SQL Server",
+        "Payment and operational workflows"
       ],
-      "proof": "Glow Beauty Salon bot",
-      "proofHref": "/projects/glow-salon",
-      "icon": "chat"
+      "proof": "OnePay Payment Integration",
+      "proofHref": "/projects/onepay-payment-integration",
+      "icon": "layers"
     },
     {
-      "id": "rag",
-      "title": "Document assistants",
-      "summary": "A chat that answers from your files and shows the source.",
+      "id": "generative-ai",
+      "title": "Generative AI features",
+      "summary": "AI features that read documents, images, or prompts and return structured results.",
       "includes": [
-        "Your documents, not a generic chatbot",
-        "Each answer tied to a passage",
-        "A simple screen the team can use"
+        "Document evaluation and reporting",
+        "Computer vision assisted flows",
+        "A person can review the result"
       ],
-      "proof": "Agentic RAG",
-      "proofHref": "/projects/agentic-rag",
+      "proof": "Gradely AI",
+      "proofHref": "/projects/gradely-ai",
       "icon": "nlp"
     },
     {
-      "id": "websites",
-      "title": "Full-stack websites and apps",
-      "summary": "The screen, the server, and the database, shipped as one product.",
+      "id": "agentic-ai",
+      "title": "Agentic AI and MCP",
+      "summary": "Agents and MCP servers that use tools under explicit limits.",
       "includes": [
-        "React, Next.js, or Angular",
-        "FastAPI, Node.js, or ASP.NET Core",
-        "PostgreSQL, SQL Server, or MySQL"
+        "Approval-gated agent workflows",
+        "Read-only SQL MCP access",
+        "Tool use with a record of what ran"
       ],
-      "proof": "Selected projects",
-      "proofHref": "/projects",
-      "icon": "code"
-    },
-    {
-      "id": "llm-features",
-      "title": "AI inside an app you already have",
-      "summary": "Chat, summaries, or tool use added to the product you already run.",
-      "includes": [
-        "Fits the stack you already have",
-        "One clear job, not a vague chatbot",
-        "Your app stays; the model is a feature"
-      ],
-      "proof": "WhatsApp and database agent",
-      "proofHref": "/projects/whatsapp-mcp",
-      "icon": "layers"
-    },
-    {
-      "id": "apis",
-      "title": "APIs and services",
-      "summary": "A product split into clear services when one app is no longer enough.",
-      "includes": [
-        "REST and SOAP APIs",
-        "FastAPI, Node.js, or ASP.NET Core",
-        "Docker when the job needs a container"
-      ],
-      "proof": "WhatsApp and database agent",
-      "proofHref": "/projects/whatsapp-mcp",
-      "icon": "layers"
-    },
-    {
-      "id": "android",
-      "title": "Android apps",
-      "summary": "A Kotlin app for a job that has to live on a phone.",
-      "includes": [
-        "Android and Kotlin",
-        "A screen that matches the product",
-        "Used on a real project, not a daily stack"
-      ],
-      "proof": "Android on the skill board",
-      "proofHref": "/skills",
-      "icon": "phone"
-    },
-    {
-      "id": "screens",
-      "title": "Screens in Figma",
-      "summary": "The interface is drawn before the build, then implemented in the app.",
-      "includes": [
-        "Figma layouts for the job",
-        "Screens that match the stack",
-        "Used on a real project, not a design studio"
-      ],
-      "proof": "Figma on the skill board",
-      "proofHref": "/skills",
-      "icon": "pen"
-    },
-    {
-      "id": "llm-checks",
-      "title": "LLM checks and cost",
-      "summary": "Token use, answer quality, and a person in the loop before a risky step.",
-      "includes": [
-        "Token optimization and prompt caching",
-        "BLEU, ROUGE, and a check you can read",
-        "A person approves a step that matters"
-      ],
-      "proof": "Agentic RAG",
-      "proofHref": "/projects/agentic-rag",
-      "icon": "chart"
-    },
-    {
-      "id": "mendix",
-      "title": "Mendix internal tools",
-      "summary": "A faster internal tool on Mendix when a custom build would wait too long.",
-      "includes": [
-        "Internal tools and small workflows",
-        "Mendix, used on a real project",
-        "A path to custom code if the tool outgrows it"
-      ],
-      "proof": "Mendix on the skill board",
-      "proofHref": "/skills",
-      "icon": "code"
+      "proof": "Read-Only SQL MCP Server",
+      "proofHref": "/projects/sql-mcp-server",
+      "icon": "agents"
     }
   ],
   "reviews": []

@@ -5,7 +5,7 @@ import { getWork } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Project cards for agents, JobMatch AI, MCP, clinical AI, and NLP.",
+  description: "Public projects and high-level professional work by Kulsoom Koonj, including AI-Coding-Studio, Gradely AI, and Sehat Companion.",
 };
 
 export default function ProjectsPage() {
@@ -15,7 +15,7 @@ export default function ProjectsPage() {
       <p className="kicker">Projects</p>
       <h1 className="h-display display-6 mb-2">Selected projects</h1>
       <p className="text-secondary col-lg-8 mb-4">
-        Filter by type. Open a card for the problem, architecture, and limits.
+        Filter by type. Open a card for the problem, architecture, and limits. Employer systems are summarized without confidential details.
       </p>
       <ProjectBoard items={getWork()} />
     </div>

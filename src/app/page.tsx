@@ -45,19 +45,19 @@ export default function HomePage() {
       </section>
 
       <section className="py-5">
-        <p className="kicker">How an order runs</p>
-        <h2 className="h-display display-6 mb-2">A delivery pipeline you can watch</h2>
+        <p className="kicker">How I work</p>
+        <h2 className="h-display display-6 mb-2">A delivery path you can follow</h2>
         <p className="lede mb-4">
-          Every order goes through the same four stages. Pick one, or let the screen walk through them.
+          Each piece of work moves through the same four stages. Pick one, or let the screen walk through them.
         </p>
         <DeliveryPipeline stages={services.pipeline} />
       </section>
 
       <section className="py-4">
-        <p className="kicker">Services</p>
-        <h2 className="h-display display-6 mb-2">Work you can order</h2>
+        <p className="kicker">Focus</p>
+        <h2 className="h-display display-6 mb-2">What I build</h2>
         <p className="lede mb-4">{services.intro}</p>
-        <CardReel label="Services" seconds={56}>
+        <CardReel label="Focus areas" seconds={56}>
           {services.items.map((item) => (
             <ServiceCard item={item} key={item.id} />
           ))}
@@ -75,8 +75,8 @@ export default function HomePage() {
 
       <section className="py-4">
         <p className="kicker">Projects</p>
-        <h2 className="h-display display-6 mb-4">Example project layouts</h2>
-        <p className="text-secondary mb-4">These are starter-template examples, not Kulsoom’s verified work. Replace them with your own projects before sharing the website.</p>
+        <h2 className="h-display display-6 mb-4">Selected work</h2>
+        <p className="text-secondary mb-4">Public projects and high-level professional work. Employer systems are described without confidential details.</p>
         <SnapRail label="Projects">
           {featured.map((item) => (
             <div className="snap-item" key={item.slug}>

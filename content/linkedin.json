@@ -2,5 +2,5 @@
   "experience": [],
   "education": [],
   "recommendations": [],
-  "notes": "Populate from your LinkedIn PDF export or official DMA snapshot. Do not scrape linkedin.com."
+  "notes": "Public profile links are stored in content/profile.json. Do not scrape linkedin.com."
 }

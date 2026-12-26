@@ -459,6 +459,15 @@ textarea {
 .project-card.cat-product::before {
   background: linear-gradient(90deg, #0369a1, #7dd3fc);
 }
+.project-card.cat-agents::before {
+  background: linear-gradient(90deg, #4338ca, #a5b4fc);
+}
+.project-card.cat-enterprise::before {
+  background: linear-gradient(90deg, #0f766e, #5eead4);
+}
+.project-card.cat-ai::before {
+  background: linear-gradient(90deg, #b45309, #fcd34d);
+}
 
 .project-card:hover .icon-bubble,
 .lift:hover .icon-bubble,

@@ -66,6 +66,20 @@ export function CaseStudy({
             <span className={`status-pill status-${item.status}`}>{item.status}</span>
             <span className="status-pill">{item.visibility}</span>
           </div>
+          {item.repoUrl || item.demoUrl ? (
+            <div className="d-flex flex-wrap gap-2 mt-3">
+              {item.demoUrl ? (
+                <a className="btn btn-primary rounded-pill" href={item.demoUrl} target="_blank" rel="noopener noreferrer">
+                  Live demo
+                </a>
+              ) : null}
+              {item.repoUrl ? (
+                <a className="btn btn-outline-dark rounded-pill" href={item.repoUrl} target="_blank" rel="noopener noreferrer">
+                  GitHub
+                </a>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       </header>
 
