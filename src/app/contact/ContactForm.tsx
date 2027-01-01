@@ -2,18 +2,24 @@
 
 import { useState } from "react";
 
-type Status = "idle" | "sending" | "sent" | "pending" | "error";
+type Status = "idle" | "sending" | "sent" | "pending" | "linkedin";
+
+const LINKEDIN_URL = "https://www.linkedin.com/in/kulsoom-koonj/";
+
+function contactEmail() {
+  const recipient = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ?? "";
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient) ? recipient : "";
+}
 
 export function ContactForm({ serviceTitle = "" }: { serviceTitle?: string }) {
   const [status, setStatus] = useState<Status>("idle");
-  const [error, setError] = useState("");
+  const emailReady = Boolean(contactEmail());
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
     setStatus("sending");
-    setError("");
 
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
@@ -24,10 +30,9 @@ export function ContactForm({ serviceTitle = "" }: { serviceTitle?: string }) {
       return;
     }
 
-    const recipient = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
-    if (!recipient || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient)) {
-      setStatus("error");
-      setError("Contact email is not configured yet. Add NEXT_PUBLIC_CONTACT_EMAIL in Vercel project settings.");
+    const recipient = contactEmail();
+    if (!recipient) {
+      setStatus("linkedin");
       return;
     }
     const subject = serviceTitle ? `Portfolio note about ${serviceTitle} from ${name}` : `Portfolio note from ${name}`;
@@ -38,6 +43,15 @@ export function ContactForm({ serviceTitle = "" }: { serviceTitle?: string }) {
 
   return (
     <form className="d-grid gap-3" onSubmit={onSubmit}>
+      {!emailReady ? (
+        <p className="contact-note mb-0" role="status">
+          Email is not available on this site right now. You can still reach Kulsoom on{" "}
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          .
+        </p>
+      ) : null}
       <label className="form-label">
         Name
         <input required name="name" autoComplete="name" className="form-control mt-1" />
@@ -70,9 +84,13 @@ export function ContactForm({ serviceTitle = "" }: { serviceTitle?: string }) {
           Your email app should open with the draft. Press Send there to complete it.
         </p>
       ) : null}
-      {status === "error" ? (
-        <p className="contact-note contact-note-bad mb-0" role="alert">
-          {error}
+      {status === "linkedin" ? (
+        <p className="contact-note mb-0" role="status">
+          Please use{" "}
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>{" "}
+          to send this note. Email is not configured yet.
         </p>
       ) : null}
     </form>

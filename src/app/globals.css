@@ -507,6 +507,10 @@ textarea {
   background: #eef2ff;
   color: #4338ca;
 }
+.status-prototype {
+  background: #fff7ed;
+  color: #c2410c;
+}
 .status-archived {
   background: #f3f4f6;
   color: #4b5563;
@@ -2195,6 +2199,11 @@ html[data-theme="dark"] .status-live {
 html[data-theme="dark"] .status-pilot {
   background: rgba(59, 130, 246, 0.22);
   color: #93c5fd;
+}
+
+html[data-theme="dark"] .status-prototype {
+  background: rgba(249, 115, 22, 0.2);
+  color: #fdba74;
 }
 
 html[data-theme="dark"] .status-archived {

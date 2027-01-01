@@ -21,6 +21,9 @@ function matchProject(text: string) {
       if (text.includes(item.slug.replace(/-/g, " ")) || text.includes(item.slug)) return true;
       const name = item.name.toLowerCase();
       if (text.includes(name)) return true;
+      if (item.slug === "document-quality-gate" && has(text, ["document quality", "quality gate", "scanned document", "opencv"])) return true;
+      if (item.slug === "workflow-sla-engine" && has(text, ["workflow sla", "sla engine", "approval workflow", "sla"])) return true;
+      if (item.slug === "relaydesk" && has(text, ["relaydesk", "relay desk", "enquiry", "booking assistant"])) return true;
       if (item.slug === "ai-coding-studio" && has(text, ["coding studio", "ai coding"])) return true;
       if (item.slug === "gradely-ai" && has(text, ["gradely", "assignment", "assignments", "evaluator"])) return true;
       if (item.slug === "sehat-companion" && has(text, ["sehat", "calorie", "weight loss", "nutrition"])) return true;
@@ -53,7 +56,7 @@ function projectList(): AgentReply {
   return reply(
     `Here are the projects on this site. Tell me which one you want.\n\n${lines}`,
     [{ href: "/projects", label: "All projects" }],
-    ["Gradely AI", "AI Coding Studio", "SQL MCP"],
+    ["RelayDesk", "Document Quality Gate", "Workflow SLA Engine"],
     "projects",
   );
 }
@@ -130,8 +133,8 @@ function generalFact(text: string): AgentReply | null {
     },
     {
       keys: ["llm", "language model", "generative ai"],
-      text: "Generative AI uses models that can write, summarize, or evaluate text and other content.\n\nKulsoom uses Generative AI in public projects such as Gradely AI and Sehat Companion.",
-      suggestions: ["Gradely AI", "See projects"],
+      text: "Generative AI uses models that can write, summarize, or evaluate text and other content.\n\nKulsoom uses Generative AI in public projects such as RelayDesk, Gradely AI, and Sehat Companion.",
+      suggestions: ["RelayDesk", "See projects"],
     },
     {
       keys: ["mcp", "model context protocol"],
@@ -196,7 +199,7 @@ export function answerPortfolio(raw: string, history: AgentTurn[] = [], topic = 
   }
 
   if (more && topic === "projects") {
-    return reply("Which project should I explain: Gradely AI, AI-Coding-Studio, or the SQL MCP server?", [{ href: "/projects", label: "All projects" }], ["Gradely AI", "AI Coding Studio", "SQL MCP"], "projects");
+    return reply("Which project should I explain: RelayDesk, Document Quality Gate, or Workflow SLA Engine?", [{ href: "/projects", label: "All projects" }], ["RelayDesk", "Document Quality Gate", "Workflow SLA Engine"], "projects");
   }
 
   if (more && topic === "experience") {
@@ -219,9 +222,9 @@ export function answerPortfolio(raw: string, history: AgentTurn[] = [], topic = 
     return projectReply(project.slug, more && topic === `project:${project.slug}`);
   }
 
-  if ((text === "1" || has(text, ["first"])) && topic === "projects") return projectReply("ai-coding-studio", false);
-  if ((text === "2" || has(text, ["second"])) && topic === "projects") return projectReply("gradely-ai", false);
-  if ((text === "3" || has(text, ["third"])) && topic === "projects") return projectReply("sehat-companion", false);
+  if ((text === "1" || has(text, ["first"])) && topic === "projects") return projectReply("document-quality-gate", false);
+  if ((text === "2" || has(text, ["second"])) && topic === "projects") return projectReply("workflow-sla-engine", false);
+  if ((text === "3" || has(text, ["third"])) && topic === "projects") return projectReply("relaydesk", false);
 
   if (has(text, ["service", "services", "order", "orders", "kaam", "client"])) {
     return reply(
@@ -331,7 +334,7 @@ export function answerPortfolio(raw: string, history: AgentTurn[] = [], topic = 
 
   if (has(text, ["project", "projects", "portfolio", "built", "build"])) {
     if (topic === "projects") {
-      return reply("The list is just above. Which one should I explain: Gradely AI, AI-Coding-Studio, or Sehat Companion?", [{ href: "/projects", label: "All projects" }], ["Gradely AI", "AI Coding Studio", "Sehat Companion"], "projects");
+      return reply("The list is just above. Which one should I explain: RelayDesk, Document Quality Gate, or Workflow SLA Engine?", [{ href: "/projects", label: "All projects" }], ["RelayDesk", "Document Quality Gate", "Workflow SLA Engine"], "projects");
     }
     return projectList();
   }

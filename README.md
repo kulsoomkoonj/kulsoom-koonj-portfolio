@@ -50,8 +50,10 @@ Copy `.env.example` and set:
 
 - `NEXT_PUBLIC_SITE_URL` — public site URL
 - `NEXT_PUBLIC_CONTACT_EMAIL` — address used by the contact form
+- `OPENAI_API_KEY` — optional server key for the portfolio assistant in `src/lib/agent-model.ts`. If it is empty, the assistant uses the built-in deterministic answers.
+- `OPENAI_MODEL` — optional model name for that assistant. Defaults to `gpt-4o-mini` when unset.
 
-The contact form opens the visitor’s email app. It does not send mail from the server.
+The contact form opens the visitor’s email app. It does not send mail from the server. When `NEXT_PUBLIC_CONTACT_EMAIL` is empty, the form points the visitor to LinkedIn instead.
 
 ## License
 
