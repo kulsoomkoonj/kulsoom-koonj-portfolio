@@ -1,5 +1,13 @@
 import { answerPortfolio, type AgentTurn } from "@/lib/agent";
-import { askModel } from "@/lib/agent-model";
+import { askModelWithUsage } from "@/lib/agent-model";
+import {
+  canUseModel,
+  clipInput,
+  getMaxInputLength,
+  isOverMaxInput,
+  recordModelTokens,
+  reserveModelRequest,
+} from "@/lib/agent-limits";
 
 const hits = new Map<string, number[]>();
 
@@ -23,7 +31,13 @@ export async function POST(request: Request) {
     return Response.json({ error: "Send a short question." }, { status: 400 });
   }
 
-  const message = String(payload.message ?? "").trim().slice(0, 500);
+  const rawMessage = String(payload.message ?? "");
+  if (isOverMaxInput(rawMessage)) {
+    return Response.json({ error: "Please ask a shorter question." }, { status: 400 });
+  }
+
+  const maxLength = getMaxInputLength();
+  const message = clipInput(rawMessage, maxLength);
   if (message.length < 2 && !["1", "2", "3"].includes(message)) {
     return Response.json({ error: "Ask a short question about the portfolio." }, { status: 400 });
   }
@@ -35,7 +49,7 @@ export async function POST(request: Request) {
           const item = turn as Partial<AgentTurn>;
           return {
             role: item.role === "assistant" ? "assistant" : "user",
-            text: String(item.text ?? "").slice(0, 500),
+            text: clipInput(String(item.text ?? ""), maxLength),
           } satisfies AgentTurn;
         })
         .filter((turn) => turn.text)
@@ -51,6 +65,13 @@ export async function POST(request: Request) {
     });
   }
 
-  const modeled = await askModel(message, history);
-  return Response.json(modeled ?? answerPortfolio(message, history, String(payload.topic ?? "")));
+  const topic = String(payload.topic ?? "");
+  const modelKey = process.env.OPENAI_API_KEY?.trim();
+  if (!modelKey || !canUseModel() || !reserveModelRequest()) {
+    return Response.json(answerPortfolio(message, history, topic));
+  }
+
+  const modeled = await askModelWithUsage(message, history);
+  if (modeled.tokens > 0) recordModelTokens(modeled.tokens);
+  return Response.json(modeled.reply ?? answerPortfolio(message, history, topic));
 }

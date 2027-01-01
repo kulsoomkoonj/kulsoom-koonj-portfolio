@@ -27,6 +27,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | --- | --- |
 | `npm run dev` | Start the development server |
 | `npm run lint` | Run ESLint |
+| `npm test` | Run assistant limit and route tests |
 | `npm run build` | Create a production build |
 | `npm run start` | Serve the production build |
 
@@ -50,8 +51,15 @@ Copy `.env.example` and set:
 
 - `NEXT_PUBLIC_SITE_URL` — public site URL
 - `NEXT_PUBLIC_CONTACT_EMAIL` — address used by the contact form
+- `OPENAI_API_KEY` — optional server key for the portfolio assistant. If it is empty, the assistant uses the built-in deterministic answers.
+- `OPENAI_MODEL` — optional model name for that assistant. Defaults to `gpt-4o-mini` when unset.
+- `AGENT_MAX_INPUT_LENGTH` — optional max characters accepted for one assistant question. Defaults to `500`.
+- `AGENT_DAILY_REQUEST_CAP` — optional global daily cap on model requests. Defaults to `80`.
+- `AGENT_DAILY_TOKEN_CAP` — optional global daily cap on model tokens. Defaults to `50000`.
 
 The contact form opens the visitor’s email app. It does not send mail from the server.
+
+When the daily model cap is reached, the assistant keeps answering with the built-in deterministic replies and does not call the model.
 
 ## License
 
