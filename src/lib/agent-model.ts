@@ -1,5 +1,6 @@
 import { getEducation, getExperience, getProfile, getServices, getSite, getSkills, getWork } from "@/lib/content";
 import type { AgentLink, AgentReply, AgentTurn } from "@/lib/agent";
+import { clipInput, estimateTokens, getMaxInputLength } from "@/lib/agent-limits";
 
 const topics = new Set(["skills", "projects", "experience", "contact", "about", "chat", "general", "education", "services"]);
 
@@ -142,18 +143,29 @@ topic is one of: skills, projects, services, experience, contact, about, chat, g
 If they ask what she can build, list the focus areas and link /services.
 links href must be copied from the facts. At most 2 links and 3 suggestions.`;
 
+export type ModelAskResult = { reply: AgentReply | null; tokens: number };
+
 export async function askModel(message: string, history: AgentTurn[]): Promise<AgentReply | null> {
+  const result = await askModelWithUsage(message, history);
+  return result.reply;
+}
+
+export async function askModelWithUsage(message: string, history: AgentTurn[]): Promise<ModelAskResult> {
   const key = process.env.OPENAI_API_KEY?.trim();
-  if (!key) return null;
+  if (!key) return { reply: null, tokens: 0 };
   const model = process.env.OPENAI_MODEL?.trim() || "gpt-4o-mini";
+  const maxLength = getMaxInputLength();
+  const clippedHistory = history.slice(-6).map((turn) => clipInput(turn.text, maxLength));
+  const clippedMessage = clipInput(message, maxLength);
   const messages = [
     { role: "system", content: instructions },
-    ...history.slice(-6).map((turn) => ({
+    ...history.slice(-6).map((turn, index) => ({
       role: turn.role === "assistant" ? "assistant" : "user",
-      content: turn.text.slice(0, 500),
+      content: clippedHistory[index] ?? "",
     })),
-    { role: "user", content: message.slice(0, 500) },
+    { role: "user", content: clippedMessage },
   ];
+  const fallbackTokens = estimateTokens(clippedMessage, clippedHistory);
 
   try {
     const response = await fetch("https://api.openai.com/v1/chat/completions", {
@@ -171,10 +183,17 @@ export async function askModel(message: string, history: AgentTurn[]): Promise<A
       }),
       signal: AbortSignal.timeout(20000),
     });
-    if (!response.ok) return null;
-    const data = (await response.json()) as { choices?: { message?: { content?: string } }[] };
-    return replyFromModel(data.choices?.[0]?.message?.content ?? "");
+    if (!response.ok) return { reply: null, tokens: fallbackTokens };
+    const data = (await response.json()) as {
+      choices?: { message?: { content?: string } }[];
+      usage?: { total_tokens?: number };
+    };
+    const tokens = Number(data.usage?.total_tokens);
+    return {
+      reply: replyFromModel(data.choices?.[0]?.message?.content ?? ""),
+      tokens: Number.isFinite(tokens) && tokens > 0 ? tokens : fallbackTokens,
+    };
   } catch {
-    return null;
+    return { reply: null, tokens: fallbackTokens };
   }
 }
