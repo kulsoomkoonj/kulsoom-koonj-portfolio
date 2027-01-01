@@ -5,7 +5,7 @@ import { getWork } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Public projects and high-level professional work by Kulsoom Koonj, including AI-Coding-Studio, Gradely AI, and Sehat Companion.",
+  description: "Public projects and high-level professional work by Kulsoom Koonj, including Document Quality Gate, Workflow SLA Engine, RelayDesk, and Gradely AI.",
 };
 
 export default function ProjectsPage() {

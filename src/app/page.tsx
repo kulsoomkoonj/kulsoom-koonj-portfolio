@@ -13,7 +13,7 @@ import { getFeaturedWork, getProfile, getServices, getSite } from "@/lib/content
 export default function HomePage() {
   const profile = getProfile();
   const site = getSite();
-  const featured = getFeaturedWork().slice(0, 4);
+  const featured = getFeaturedWork().slice(0, 6);
   const services = getServices();
 
   return (

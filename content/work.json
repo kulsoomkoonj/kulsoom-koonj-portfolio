@@ -1,6 +1,83 @@
 {
   "items": [
     {
+      "slug": "document-quality-gate",
+      "category": "Product",
+      "name": "Document Quality Gate",
+      "status": "pilot",
+      "visibility": "public",
+      "tagline": "Local-first scanned-document quality review for intake batches.",
+      "problem": "Operators reviewing scanned intake files need a consistent way to catch blur, skew, exposure, blank pages, low resolution, crop risk, and in-batch duplicates before a person signs off.",
+      "architecture": [
+        "React and TypeScript browser UI talking to a FastAPI REST API with HttpOnly cookie sessions",
+        "Uploads of PNG, JPEG, TIFF, or PDF files, stored under generated UUIDs and queued as PostgreSQL jobs",
+        "A worker that claims jobs with SELECT ... FOR UPDATE SKIP LOCKED and scores each rasterized page with a local OpenCV engine",
+        "Server-Sent Events that stream processed counts and page decisions until the batch finishes",
+        "Reviewer overrides with an audited comment, plus role-based access for admin, reviewer, and operator"
+      ],
+      "tools": [
+        "Python",
+        "FastAPI",
+        "Computer Vision",
+        "React",
+        "TypeScript"
+      ],
+      "outcome": "Public GitHub project for local scanned-document quality review. It does not call paid vision APIs.",
+      "limits": "The vision engine uses deterministic image-quality heuristics. It does not measure OCR accuracy, handwriting quality, or semantic completeness. Duplicate detection is limited to a single batch. This is a local Docker stack, not a hosted service.",
+      "repoUrl": "https://github.com/kulsoomkoonj/document-quality-gate",
+      "demoUrl": "",
+      "featured": true
+    },
+    {
+      "slug": "workflow-sla-engine",
+      "category": "Enterprise",
+      "name": "Workflow SLA Engine",
+      "status": "pilot",
+      "visibility": "public",
+      "tagline": "Multi-stage approval and SLA workflow engine for internal requests.",
+      "problem": "Engineering, finance, and operations teams need reusable approval templates, a role-scoped inbox, and a clock that warns or escalates when a stage approaches or breaches its SLA.",
+      "architecture": [
+        "Angular 19 single-page app with Signals, route guards, HTTP interceptors, and SignalR live updates",
+        "ASP.NET Core API with JWT authentication, policy-based role checks, and RFC 7807 problem details",
+        "EF Core persistence on PostgreSQL, with optimistic concurrency stamps so two approvers cannot double-act on the same stage",
+        "Background SLA monitor that warns on approaching clocks, escalates breaches, writes an append-only audit log, and broadcasts SignalR alerts"
+      ],
+      "tools": [
+        ".NET",
+        "Angular",
+        "TypeScript",
+        "REST APIs"
+      ],
+      "outcome": "Public GitHub project that demonstrates C# / .NET and Angular workflow engineering with seeded synthetic requests.",
+      "limits": "Demo roles are coarse. SLA hours are wall-clock hours, not business calendars. File attachments, email or SMS notification, and multi-tenant isolation are out of scope. This is a local Docker stack, not a hosted service.",
+      "repoUrl": "https://github.com/kulsoomkoonj/workflow-sla-engine",
+      "demoUrl": "",
+      "featured": true
+    },
+    {
+      "slug": "relaydesk",
+      "category": "AI",
+      "name": "RelayDesk",
+      "status": "live",
+      "visibility": "public",
+      "tagline": "Multi-tenant AI enquiry and booking assistant for service businesses.",
+      "problem": "Clinics, salons, estate agents, travel desks, and study consultancies need one widget that can answer questions, capture leads, and book appointments from each business's own knowledge, branding, and hours.",
+      "architecture": [
+        "Multi-tenant enquiry desk where each fictional business keeps its own knowledge, branding, hours, and inbox",
+        "Grounded answers from the tenant knowledge base, in English, Roman Urdu, and Urdu script",
+        "Live slots, booking confirmation, and lead capture from the public widget",
+        "Admin view of leads, transcripts, and usage"
+      ],
+      "tools": [
+        "Generative AI"
+      ],
+      "outcome": "Live demo at kulsoomkoonj.apps.grok.bot using fictional businesses. Visitor leads and bookings reset automatically. Source is private.",
+      "limits": "Public demo data is fictional. The source is private, so this page links the demo rather than a code repository.",
+      "repoUrl": "",
+      "demoUrl": "https://kulsoomkoonj.apps.grok.bot",
+      "featured": true
+    },
+    {
       "slug": "ai-coding-studio",
       "category": "Agents",
       "name": "AI-Coding-Studio",
@@ -57,7 +134,7 @@
       "slug": "sehat-companion",
       "category": "Product",
       "name": "Sehat Companion — Weight Loss Tracker",
-      "status": "live",
+      "status": "prototype",
       "visibility": "public",
       "tagline": "Calorie and nutrition tracker tailored for Pakistani cuisine, with an AI food scanner.",
       "problem": "People tracking weight and meals need onboarding, hydration, and calorie estimates that match local foods, plus a way to scan a plate photo.",
@@ -72,7 +149,7 @@
         "Generative AI",
         "Computer Vision"
       ],
-      "outcome": "Public GitHub project for a responsive nutrition tracker with AI-assisted food scanning.",
+      "outcome": "Public GitHub prototype for a responsive nutrition tracker with AI-assisted food scanning. No live demo is published.",
       "limits": "Calorie estimates are guidance, not medical advice. Scanner results depend on the photo and the configured model key.",
       "repoUrl": "https://github.com/kulsoomkoonj/weight-loss-tracker",
       "demoUrl": "",

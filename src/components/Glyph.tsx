@@ -130,6 +130,9 @@ export function Glyph({ name }: { name: string }) {
 }
 
 const bySlug: Record<string, string> = {
+  "document-quality-gate": "shield",
+  "workflow-sla-engine": "layers",
+  relaydesk: "chat",
   "ai-coding-studio": "agents",
   "gradely-ai": "nlp",
   "sehat-companion": "ml",

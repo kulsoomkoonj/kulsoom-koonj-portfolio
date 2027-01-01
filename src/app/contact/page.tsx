@@ -38,7 +38,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <section className="contact-card">
           <p className="kicker mb-2">Email</p>
           <h2 className="h4 h-display mb-1">Write a note</h2>
-          <p className="text-secondary mb-4">This opens a prepared email in your mail app. You can also reach Kulsoom on GitHub or LinkedIn.</p>
+          <p className="text-secondary mb-4">This opens a prepared email in your mail app when a contact address is set. You can also reach Kulsoom on GitHub or LinkedIn.</p>
           <ContactForm serviceTitle={ordering} />
         </section>
       </div>
